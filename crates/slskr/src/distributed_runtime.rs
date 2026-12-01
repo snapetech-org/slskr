@@ -70,42 +70,101 @@ pub(super) async fn hydrate_distributed_runtime(
     Ok(())
 }
 
-pub(super) async fn connect_distributed_parent(
+pub(super) async fn schedule_distributed_parent_connection(
     state: Arc<AppState>,
     candidates: &[slskr_client::protocol::server::PossibleParent],
 ) -> Result<(), String> {
-    if state.soulseek_distributed_settings.read().await.disabled
-        || state.distributed_network.read().await.parent.is_some()
-    {
+    const MAX_PARALLEL_PARENT_DIALS: usize = 8;
+    let settings = state.soulseek_distributed_settings.read().await;
+    if settings.disabled || state.distributed_network.read().await.parent.is_some() {
         return Ok(());
     }
     let local_username = outgoing_peer_init_username(&state).await?;
-    let parent = candidates
+    let mut candidates = candidates
         .iter()
-        .filter(|candidate| !candidate.username.eq_ignore_ascii_case(&local_username))
-        .filter(|candidate| {
-            candidate.port > 0
-                && candidate.port <= u16::MAX as u32
-                && !candidate.ip.is_unspecified()
-                && !candidate.ip.is_multicast()
-                && !candidate.ip.is_broadcast()
+        .filter_map(|candidate| {
+            let port = u16::try_from(candidate.port).ok()?;
+            if port == 0
+                || candidate.username.trim().is_empty()
+                || candidate.username.chars().any(char::is_control)
+                || candidate.username.eq_ignore_ascii_case(&local_username)
+                || candidate.ip.is_unspecified()
+                || candidate.ip.is_multicast()
+                || candidate.ip.is_broadcast()
+            {
+                return None;
+            }
+            let address = state.config.distributed_parent_override.unwrap_or_else(|| {
+                SocketAddr::V4(SocketAddrV4::new(
+                    state.config.peer_host_override.unwrap_or(candidate.ip),
+                    port,
+                ))
+            });
+            Some((candidate.username.clone(), address))
         })
-        .min_by(|left, right| {
-            left.username
-                .cmp(&right.username)
-                .then_with(|| left.ip.octets().cmp(&right.ip.octets()))
-                .then_with(|| left.port.cmp(&right.port))
-        })
-        .ok_or_else(|| "Soulseek server returned no usable distributed parent".to_owned())?;
-    let port = u16::try_from(parent.port)
-        .map_err(|_| "distributed parent port is out of range".to_owned())?;
-    let address = state.config.distributed_parent_override.unwrap_or_else(|| {
-        SocketAddr::V4(SocketAddrV4::new(
-            state.config.peer_host_override.unwrap_or(parent.ip),
-            port,
-        ))
+        .collect::<Vec<_>>();
+    if candidates.is_empty() {
+        return Err("Soulseek server returned no usable distributed parent".to_owned());
+    }
+    if state.config.distributed_parent_override.is_some() {
+        candidates.sort_unstable();
+        candidates.truncate(1);
+    }
+
+    let (sender, mut attempt) = watch::channel(());
+    {
+        let mut runtime = state.distributed_network.write().await;
+        if runtime.parent.is_some() {
+            return Ok(());
+        }
+        // A newer list or a network reset drops this batch's sender.
+        runtime.parent_attempt = Some(sender);
+    }
+    drop(settings);
+    let task_state = Arc::clone(&state);
+    state.spawn_managed_task(async move {
+        let state = task_state;
+        let connect = async {
+            let mut connections = futures_util::stream::iter(candidates)
+                .map(|(username, address)| {
+                    let state = &state;
+                    let local_username = local_username.clone();
+                    async move { dial_distributed_parent(state, username, address, local_username).await }
+                })
+                .buffer_unordered(MAX_PARALLEL_PARENT_DIALS);
+            let mut last_error = String::new();
+            while let Some(result) = connections.next().await {
+                match result {
+                    Ok(connection) => return Ok(connection),
+                    Err(error) => last_error = error,
+                }
+            }
+            Err(last_error)
+        };
+        tokio::select! {
+            biased;
+            _ = attempt.changed() => {}
+            result = connect => match result {
+                Ok((username, stream)) => install_distributed_parent(state, attempt, username, stream).await,
+                Err(error) => record_daemon_log(
+                    &state,
+                    logging::LogLevel::Warn,
+                    "distributed",
+                    format!("No distributed parent candidate connected: {error}"),
+                ).await,
+            },
+        }
     });
-    let stream = connect_soulseek_tcp(&state, address, SoulseekSocketClass::Control).await?;
+    Ok(())
+}
+
+async fn dial_distributed_parent(
+    state: &AppState,
+    username: String,
+    address: SocketAddr,
+    local_username: String,
+) -> Result<(String, TcpStream), String> {
+    let stream = connect_soulseek_tcp(state, address, SoulseekSocketClass::Control).await?;
     let stream = time::timeout(
         state.config.soulseek_connection.timeout_inactivity,
         send_peer_init(stream, local_username, ConnectionKind::Distributed),
@@ -113,20 +172,35 @@ pub(super) async fn connect_distributed_parent(
     .await
     .map_err(|_| "distributed parent initialization timed out".to_owned())?
     .map_err(|error| format!("distributed parent initialization failed: {error}"))?;
+    Ok((username, stream))
+}
+
+async fn install_distributed_parent(
+    state: Arc<AppState>,
+    attempt: watch::Receiver<()>,
+    username: String,
+    stream: TcpStream,
+) {
     let (sender, receiver) = mpsc::channel(state.config.soulseek_connection.buffer_write_queue);
     let (connected, persistence_result) = update_distributed_runtime(&state, |runtime| {
-        if runtime.parent.is_some() {
+        if runtime.parent.is_some()
+            || !runtime
+                .parent_attempt
+                .as_ref()
+                .is_some_and(|current| attempt.same_channel(&current.subscribe()))
+        {
             return (false, false);
         }
-        runtime.parent = Some(parent.username.clone());
+        runtime.parent_attempt = None;
+        runtime.parent = Some(username.clone());
         runtime.parent_sender = Some(sender.clone());
         runtime.branch_level = 1;
-        runtime.branch_root.clone_from(&parent.username);
+        runtime.branch_root.clone_from(&username);
         (true, true)
     })
     .await;
     if !connected {
-        return Ok(());
+        return;
     }
     if let Err(error) = persistence_result {
         record_distributed_persistence_failure(
@@ -142,20 +216,20 @@ pub(super) async fn connect_distributed_parent(
         "distributed",
         format!(
             "Connected distributed parent {}",
-            redact_username(&parent.username)
+            redact_username(&username)
         ),
     )
     .await;
     notify_distributed_branch(&state).await;
     state.spawn_managed_task(run_distributed_link(
         Arc::clone(&state),
-        parent.username.clone(),
+        username,
         DistributedConnectionRole::Parent,
         stream,
         receiver,
+        sender.downgrade(),
         false,
     ));
-    Ok(())
 }
 
 pub(super) async fn register_distributed_child(
@@ -215,6 +289,7 @@ pub(super) async fn register_distributed_child(
         DistributedConnectionRole::Child,
         stream,
         receiver,
+        sender.downgrade(),
         obfuscated,
     ));
     for message in [
@@ -243,6 +318,7 @@ async fn run_distributed_link(
     role: DistributedConnectionRole,
     stream: TcpStream,
     mut receiver: mpsc::Receiver<DistributedMessage>,
+    link_sender: mpsc::WeakSender<DistributedMessage>,
     obfuscated: bool,
 ) {
     let (read_half, write_half) = stream.into_split();
@@ -297,12 +373,15 @@ async fn run_distributed_link(
         }
     }
     let (_, persistence_result) = update_distributed_runtime(&state, |runtime| {
+        let Some(link_sender) = link_sender.upgrade() else {
+            return ((), false);
+        };
         let changed = match role {
             DistributedConnectionRole::Parent => {
                 if runtime
-                    .parent
-                    .as_deref()
-                    .is_some_and(|parent| parent.eq_ignore_ascii_case(&username))
+                    .parent_sender
+                    .as_ref()
+                    .is_some_and(|sender| sender.same_channel(&link_sender))
                 {
                     runtime.reset_branch();
                     true
@@ -312,9 +391,17 @@ async fn run_distributed_link(
             }
             DistributedConnectionRole::Child => {
                 let key = username.to_ascii_lowercase();
-                runtime.children.remove(&key);
-                runtime.child_depths.remove(&key);
-                true
+                if runtime
+                    .children
+                    .get(&key)
+                    .is_some_and(|sender| sender.same_channel(&link_sender))
+                {
+                    runtime.children.remove(&key);
+                    runtime.child_depths.remove(&key);
+                    true
+                } else {
+                    false
+                }
             }
         };
         ((), changed)

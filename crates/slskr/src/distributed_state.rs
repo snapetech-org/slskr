@@ -1,6 +1,6 @@
 use std::collections::BTreeMap;
 
-use tokio::sync::mpsc;
+use tokio::sync::{mpsc, watch};
 
 use super::{ControllerProfile, DistributedMessage};
 
@@ -11,6 +11,7 @@ pub(super) struct DistributedRuntime {
     pub(super) branch_root: String,
     pub(super) parent: Option<String>,
     pub(super) parent_sender: Option<mpsc::Sender<DistributedMessage>>,
+    pub(super) parent_attempt: Option<watch::Sender<()>>,
     pub(super) children: BTreeMap<String, mpsc::Sender<DistributedMessage>>,
     pub(super) child_depths: BTreeMap<String, u32>,
     pub(super) persistence_revision: u64,
@@ -40,6 +41,7 @@ impl DistributedRuntime {
             local_username,
             parent: None,
             parent_sender: None,
+            parent_attempt: None,
             children: BTreeMap::new(),
             child_depths: BTreeMap::new(),
             persistence_revision: 0,
@@ -49,6 +51,7 @@ impl DistributedRuntime {
     pub(super) fn reset_branch(&mut self) {
         self.parent = None;
         self.parent_sender = None;
+        self.parent_attempt = None;
         self.branch_level = 0;
         self.branch_root.clone_from(&self.local_username);
     }

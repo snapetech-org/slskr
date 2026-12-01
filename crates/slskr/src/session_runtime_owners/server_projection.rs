@@ -338,10 +338,9 @@ pub(crate) async fn project_server_message(
             project_peer_transfer_response(state, address).await;
         }
         ServerMessage::PossibleParents(parents) => {
-            if let Err(error) = connect_distributed_parent(Arc::clone(state), parents).await {
-                // Distributed parent selection is an optional overlay path;
-                // a timeout here must not mark the authenticated Soulseek
-                // server session unhealthy.
+            if let Err(error) =
+                schedule_distributed_parent_connection(Arc::clone(state), parents).await
+            {
                 record_daemon_log(state, logging::LogLevel::Warn, "distributed", error).await;
             }
         }

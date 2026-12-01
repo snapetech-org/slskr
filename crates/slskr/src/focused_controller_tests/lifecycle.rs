@@ -839,6 +839,80 @@ async fn peer_listener_shutdown_joins_stalled_handshakes_and_handlers() {
 }
 
 #[tokio::test]
+async fn distributed_parent_races_candidates_and_drops_stalled_dials() {
+    use slskr_client::protocol::server::PossibleParent;
+    use tokio::io::{AsyncReadExt, AsyncWriteExt};
+    use tokio::net::TcpListener;
+    use tokio::sync::Barrier;
+    use tokio::time::timeout;
+
+    let proxy = TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let proxy_port = proxy.local_addr().unwrap().port();
+    let (state, mut commands) = test_state_with_env(
+        MapEnv::default()
+            .with("SLSKR_SLSK_PROXY_ENABLED", "true")
+            .with("SLSKR_SLSK_PROXY_ADDRESS", "127.0.0.1")
+            .with("SLSKR_SLSK_PROXY_PORT", &proxy_port.to_string()),
+    );
+    let candidates = [
+        PossibleParent {
+            username: "a-stalled".to_owned(),
+            ip: std::net::Ipv4Addr::LOCALHOST,
+            port: 1,
+        },
+        PossibleParent {
+            username: "b-reachable".to_owned(),
+            ip: std::net::Ipv4Addr::LOCALHOST,
+            port: 2,
+        },
+    ];
+
+    timeout(Duration::from_secs(3), async {
+        crate::schedule_distributed_parent_connection(Arc::clone(&state), &candidates)
+            .await
+            .unwrap();
+        let both_requested = Barrier::new(2);
+        let accept_candidate = || async {
+            let (mut stream, _) = proxy.accept().await.unwrap();
+            let mut greeting = [0; 3];
+            stream.read_exact(&mut greeting).await.unwrap();
+            assert_eq!(greeting, [5, 1, 0]);
+            stream.write_all(&[5, 0]).await.unwrap();
+            let mut request = [0; 10];
+            stream.read_exact(&mut request).await.unwrap();
+            assert_eq!(&request[..8], &[5, 1, 0, 1, 127, 0, 0, 1]);
+            both_requested.wait().await;
+            match request[9] {
+                1 => {
+                    assert_eq!(stream.read(&mut [0]).await.unwrap(), 0);
+                    None
+                }
+                2 => {
+                    stream
+                        .write_all(&[5, 0, 0, 1, 127, 0, 0, 1, 0, 2])
+                        .await
+                        .unwrap();
+                    Some(slskr_client::listener::demux_incoming(stream).await.unwrap())
+                }
+                port => panic!("unexpected candidate port {port}"),
+            }
+        };
+        let (first, second) = tokio::join!(accept_candidate(), accept_candidate());
+        let _parent_connection = first.or(second).expect("parent completed PeerInit");
+        assert!(matches!(
+            commands.recv().await,
+            Some(crate::SessionCommand::DistributedBranch { has_parent: true, .. })
+        ));
+        let runtime = state.distributed_network.read().await;
+        assert_eq!(runtime.parent.as_deref(), Some("b-reachable"));
+    })
+    .await
+    .expect("distributed parent selection stalled");
+    state.shutdown_managed_tasks().await;
+    fs::remove_dir_all(&state.config.state_dir).unwrap();
+}
+
+#[tokio::test]
 async fn distributed_search_uses_server_broker_for_unreachable_peers() {
     use slskr_client::protocol::server::PeerAddress;
     use tokio::net::{TcpListener, TcpStream};

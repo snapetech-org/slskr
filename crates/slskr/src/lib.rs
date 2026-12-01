@@ -511,9 +511,9 @@ use self::database_maintenance::{
 };
 use self::destination_state::DestinationStore;
 use self::distributed_runtime::{
-    apply_distributed_settings, connect_distributed_parent, handle_embedded_distributed_search,
-    hydrate_distributed_runtime, register_distributed_child,
-    reset_distributed_network, run_distributed_persistence_worker,
+    apply_distributed_settings, handle_embedded_distributed_search, hydrate_distributed_runtime,
+    register_distributed_child, reset_distributed_network, run_distributed_persistence_worker,
+    schedule_distributed_parent_connection,
 };
 #[cfg(feature = "full-controller-tests")]
 use self::distributed_runtime::{
@@ -720,7 +720,7 @@ use self::peer_transport::{
     fetch_indirect_peer_folder, fetch_peer_browse, fetch_peer_folder, negotiate_peer_download,
     negotiate_peer_transfer,
     outgoing_peer_init_username, peer_connect_ip, remember_peer_endpoint, request_peer_endpoint,
-    send_peer_message_oneway, send_peer_message_request,
+    send_peer_message_request,
     send_peer_message_with_indirect_fallback, send_pending_indirect_peer_message,
     take_pending_indirect_peer_download, test_user_endpoint_peer_address,
 };
