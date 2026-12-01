@@ -10,13 +10,13 @@ The gate fails if any external `uses:` reference is not pinned to a full commit 
 or if a pinned action or reusable workflow is missing from this ledger.
 
 | Pinned dependency | Reviewed ref | Pinned commit | Notes |
- --- | --- | --- |
+| --- | --- | --- | --- |
 | `actions/checkout` | `v6` | `3d3c42e5aac5ba805825da76410c181273ba90b1` | CI, release, live parity, and local identity checkout. |
 | `actions/cache` | `v6.1.0` | `55cc8345863c7cc4c66a329aec7e433d2d1c52a9` | Cached pinned `cargo-audit` binaries for CI and release gates. |
 | `dtolnay/rust-toolchain` | `stable` | `29eef336d9b2848a0b548edc03f92a220660cdb8` | Rust toolchain install for CI, release, and live parity jobs. |
-| `Swatinem/rust-cache` | `v2` | `c8037a86dde8214a8310e9f54a8fc61ab362aa31` | Dereferenced tag target for Rust cache setup. |
+| `Swatinem/rust-cache` | `v2` | `eedcf2fb1c22f010a0eb66b92f378c110977f266` | Includes the rebuilt action for the macOS cache purge fix. |
 | `actions/setup-node` | `v7.1.0` | `949feb2413d6458794dcd2491c4babbbce0c15c1` | Node setup for web, dashboard, TypeScript SDK, and live parity gates; action runtime uses Node 24 and requires runner 2.327.1 or later. |
-| `actions/setup-go` | `v7.1.0` | `b7ad1dad31e06c5925ef5d2fc7ad053ef454303e` | Go SDK test setup. |
+| `actions/setup-go` | `v7.1.0` | `d8cbb8045d7f43706b9177cceb36c1f91a6644d5` | Go SDK test setup. |
 | `actions/setup-python` | `v7.1.0` | `6d4fd22b20465ccc0f7354476588e8df7c9ca0e0` | Python SDK and slskd API compatibility smoke setup. |
 | `actions/setup-dotnet` | `v6.1.0` | `0f4a354dd5547a28c70b7853dbd95d5b67886e73` | Workspace-local .NET 10 SDK for controller regex differential builds. |
 | `astral-sh/setup-uv` | `v10.3.0` | `1c37ad07a6a961277cf70c0d37d6f313000f5884` | Installs pinned uv and activates Python 3.12 on the trusted local runner. |
