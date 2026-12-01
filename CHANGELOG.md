@@ -18,6 +18,11 @@ the release is prepared. Do not rewrite audited release history.
 
 ## [Unreleased]
 
+## [0.2.105] — 2026-11-30
+
+- Improve distributed search responsiveness by racing parent candidates outside the server loop and brokering fallback replies through the server.
+- Keep More navigation readable in dark themes and update Rust, Web, dashboard, and client dependencies, including security fixes.
+
 ## [0.2.104] — 2026-11-13
 
 - Route ARM64 Ubuntu archive, update, and security suites through the Ports mirror so hosted package validation can proceed.
