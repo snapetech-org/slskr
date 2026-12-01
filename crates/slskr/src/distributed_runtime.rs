@@ -387,7 +387,7 @@ pub(super) async fn handle_distributed_message(
             )
             .await;
             forward_distributed_search(state, role, username, &search).await;
-            respond_to_distributed_search(Arc::clone(state), search).await;
+            schedule_distributed_search_response(state, search).await;
         }
         DistributedMessage::EmbeddedMessage { code, payload } => {
             handle_embedded_distributed_search(state, Some(role), Some(username), code, &payload)
@@ -510,16 +510,7 @@ pub(super) async fn handle_embedded_distributed_search(
         broadcast_distributed_search(state, &search, source_username).await;
     }
 
-    let local_username = state
-        .distributed_network
-        .read()
-        .await
-        .local_username
-        .clone();
-    if search.username.eq_ignore_ascii_case(&local_username) {
-        return;
-    }
-    respond_to_distributed_search(Arc::clone(state), search).await;
+    schedule_distributed_search_response(state, search).await;
 }
 
 async fn send_distributed_message(
@@ -580,66 +571,21 @@ async fn broadcast_distributed_search(
     }
 }
 
-async fn respond_to_distributed_search(state: Arc<AppState>, search: DistributedSearch) {
-    let Some(response) = build_file_search_response(&state, search.token, &search.query).await
-    else {
-        record_soulseek_diagnostic(
-            &state,
-            logging::LogLevel::Debug,
-            "search",
-            format!(
-                "Distributed public search for {:?} matched no shared files",
-                search.query
-            ),
-        )
-        .await;
-        return;
-    };
-    let address = match request_peer_endpoint(&state, &search.username).await {
-        Ok(address) => address,
-        Err(error) => {
-            record_soulseek_diagnostic(
-                &state,
-                logging::LogLevel::Warn,
-                "search",
-                format!(
-                    "Distributed public search response endpoint lookup for {} failed: {error}",
-                    redact_username(&search.username)
-                ),
-            )
-            .await;
-            return;
-        }
-    };
-    match send_peer_message_oneway(&state, &address, PeerMessage::FileSearchResponse(response))
-        .await
+async fn schedule_distributed_search_response(state: &Arc<AppState>, search: DistributedSearch) {
+    if search
+        .username
+        .eq_ignore_ascii_case(&state.distributed_network.read().await.local_username)
     {
-        Ok(()) => {
-            record_soulseek_diagnostic(
-                &state,
-                logging::LogLevel::Debug,
-                "search",
-                format!(
-                    "Sent distributed public search response to {} for {:?}",
-                    redact_username(&search.username),
-                    search.query
-                ),
-            )
-            .await;
-        }
-        Err(error) => {
-            record_soulseek_diagnostic(
-                &state,
-                logging::LogLevel::Warn,
-                "search",
-                format!(
-                    "Distributed public search response to {} failed: {error}",
-                    redact_username(&search.username)
-                ),
-            )
-            .await;
-        }
+        return;
     }
+    // The server receive loop must stay free to deliver endpoint and broker replies.
+    crate::session_runtime::schedule_incoming_search_response(
+        Arc::clone(state),
+        search.username,
+        search.token,
+        search.query,
+    )
+    .await;
 }
 
 pub(super) async fn notify_distributed_branch(state: &AppState) {

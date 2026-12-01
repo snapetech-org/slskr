@@ -839,6 +839,96 @@ async fn peer_listener_shutdown_joins_stalled_handshakes_and_handlers() {
 }
 
 #[tokio::test]
+async fn distributed_search_uses_server_broker_for_unreachable_peers() {
+    use slskr_client::protocol::server::PeerAddress;
+    use tokio::net::{TcpListener, TcpStream};
+    use tokio::time::timeout;
+
+    let (state, mut commands) = test_state_with_env(MapEnv::default());
+    let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let callback_address = listener.local_addr().unwrap();
+    let limit = Duration::from_secs(2);
+
+    for (search_token, embedded) in [(29, false), (30, true)] {
+        let username = format!("firewalled-{search_token}");
+        let search = crate::DistributedMessage::Search(crate::DistributedSearch {
+            identifier: 0,
+            username: username.clone(),
+            token: search_token,
+            query: "test".to_owned(),
+        });
+        timeout(limit, async {
+            if embedded {
+                let frame = search.encode().unwrap();
+                crate::handle_embedded_distributed_search(
+                    &state,
+                    None,
+                    None,
+                    frame.code,
+                    &frame.payload,
+                )
+                .await;
+            } else {
+                crate::distributed_runtime::handle_distributed_message(
+                    &state,
+                    "parent",
+                    crate::DistributedConnectionRole::Parent,
+                    search,
+                )
+                .await;
+            }
+
+            assert!(matches!(
+                commands.recv().await,
+                Some(crate::SessionCommand::RequestPeerEndpoint(peer)) if peer == username
+            ));
+            crate::remember_peer_endpoint(
+                &state,
+                PeerAddress {
+                    username: username.clone(),
+                    ip: std::net::Ipv4Addr::LOCALHOST,
+                    port: 0,
+                    obfuscation_type: 0,
+                    obfuscated_port: 0,
+                },
+            )
+            .await;
+            let Some(crate::SessionCommand::IndirectPeerMessage {
+                username: brokered_peer,
+                token,
+            }) = commands.recv().await
+            else {
+                panic!("expected a server-brokered peer connection");
+            };
+            assert_eq!(brokered_peer, username);
+
+            let stream = TcpStream::connect(callback_address).await.unwrap();
+            let stream = slskr_client::peer_connect::send_pierce_firewall(stream, token)
+                .await
+                .unwrap();
+            let (incoming, remote) = listener.accept().await.unwrap();
+            let incoming = slskr_client::listener::demux_incoming(incoming)
+                .await
+                .unwrap();
+            crate::listener_runtime::handle_owned_incoming(Arc::clone(&state), incoming, remote)
+                .await;
+
+            let mut peer = slskr_client::stream::PeerMessageConnection::new(stream);
+            let crate::PeerMessage::FileSearchResponse(response) = peer.receive().await.unwrap()
+            else {
+                panic!("expected a search response");
+            };
+            assert_eq!(response.token, search_token);
+            assert_eq!(response.results[0].filename, "Virtual/Test.flac");
+        })
+        .await
+        .expect("distributed search response timed out");
+    }
+    state.shutdown_managed_tasks().await;
+    fs::remove_dir_all(&state.config.state_dir).unwrap();
+}
+
+#[tokio::test]
 async fn incoming_search_shutdown_reclaims_queued_and_rejected_work() {
     let (state, _receiver) = test_state_with_env(MapEnv::default());
     let capacity = state.incoming_searches.available_permits();
