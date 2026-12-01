@@ -18,10 +18,11 @@ the release is prepared. Do not rewrite audited release history.
 
 ## [Unreleased]
 
-## [0.2.105] — 2026-11-30
+## [0.2.106] — 2026-12-01
 
 - Improve distributed search responsiveness by racing parent candidates outside the server loop and brokering fallback replies through the server.
 - Keep More navigation readable in dark themes and update Rust, Web, dashboard, and client dependencies, including security fixes.
+- Avoid unnecessary Ubuntu package-index refreshes during release preflight, and default manual CI/release dispatches to their hosted actions.
 
 ## [0.2.104] — 2026-11-13
 

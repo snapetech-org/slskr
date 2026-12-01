@@ -74,7 +74,7 @@ done
 for workflow in ci.yml release.yml release-publish.yml release-preflight.yml; do
   workflow_path=".github/workflows/$workflow"
   helper_count="$(rg -c -F 'scripts/configure-ubuntu-apt-mirrors.sh' "$workflow_path" || true)"
-  update_count="$(rg -c -F 'sudo apt-get update --error-on=any' "$workflow_path" || true)"
+  update_count="$(rg -c 'sudo apt-get .*update .*--error-on=any' "$workflow_path" || true)"
   helper_count="${helper_count:-0}"
   update_count="${update_count:-0}"
   if [[ "$helper_count" != "$update_count" ]] ||
