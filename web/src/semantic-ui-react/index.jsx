@@ -1096,7 +1096,7 @@ export const Dropdown = React.forwardRef((props, ref) => {
   };
 
   const handleKeyDown = (event) => {
-    if (disabled) return;
+    if (disabled || event.target !== event.currentTarget) return;
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
       setOpen(!open);

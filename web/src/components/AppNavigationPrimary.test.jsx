@@ -6,6 +6,7 @@ import {
   setInterfaceLanguage,
 } from '../lib/interfaceLocale';
 import { act, cleanup, render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -87,5 +88,24 @@ describe('primary navigation language metadata', () => {
     );
     expect(moreDropdown).toHaveAttribute('lang', 'ar');
     expect(moreDropdown).toHaveAttribute('dir', 'rtl');
+  });
+
+  it('opens More and follows its links from the keyboard', async () => {
+    const user = userEvent.setup();
+    render(
+      <MemoryRouter>
+        <AppNavigationPrimary navActivity={{}} version={{}} />
+      </MemoryRouter>,
+    );
+
+    const trigger = screen.getByTestId('nav-more');
+    trigger.focus();
+    await user.keyboard('{Enter}');
+    expect(trigger).toHaveAttribute('aria-expanded', 'true');
+
+    const discovery = screen.getByTestId('nav-discovery-graph');
+    discovery.focus();
+    await user.keyboard('{Enter}');
+    expect(discovery).toHaveAttribute('aria-current', 'page');
   });
 });

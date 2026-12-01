@@ -867,12 +867,12 @@ body {
     line-height: 1.15;
 }
 
-.navigation .navigation-more .menu {
+.navigation.ui.inverted.menu .navigation-more > .menu {
     min-width: 190px;
     z-index: 3000;
 }
 
-.navigation .navigation-more .menu > .item {
+.navigation .navigation-more > .menu > .item {
     align-items: center !important;
     display: flex !important;
     font-size: 13px !important;
@@ -881,8 +881,29 @@ body {
     line-height: 1.25 !important;
     min-width: 0 !important;
     padding: 0.72rem 0.9rem !important;
-    text-align: left;
+    text-align: start;
     white-space: nowrap;
+}
+
+:root.dark .navigation.ui.inverted.menu .navigation-more > .menu {
+    background: var(--slskr-theme-menu-background) !important;
+    border: 1px solid var(--slskr-tertiary-border-color) !important;
+    box-shadow: var(--slskr-theme-menu-shadow) !important;
+}
+
+:root.dark .navigation.ui.inverted.menu .navigation-more > .menu > a.item {
+    background: transparent !important;
+    color: var(--slskr-color) !important;
+}
+
+:root.dark .navigation.ui.inverted.menu .navigation-more > .menu > a.item[aria-current="page"] {
+    background: var(--slskr-theme-menu-active-background) !important;
+}
+
+:root.dark .navigation.ui.inverted.menu .navigation-more > .menu > a.item:hover,
+:root.dark .navigation.ui.inverted.menu .navigation-more > .menu > a.item:focus-visible {
+    background: var(--slskr-hover-background) !important;
+    color: var(--slskr-color) !important;
 }
 
 .navigation.ui.labeled.icon.menu .item > .icon:not(.dropdown) {
@@ -1052,6 +1073,18 @@ body {
 
     .navigation-primary::-webkit-scrollbar {
         display: none;
+    }
+
+    .navigation.ui.inverted.menu .navigation-more > .menu {
+        /* Escape the horizontally scrolling primary navigation row. */
+        position: fixed;
+        top: var(--slskr-nav-height);
+        bottom: auto;
+        left: 0;
+        right: 0;
+        max-height: calc(100dvh - var(--slskr-nav-height));
+        max-width: 100vw;
+        overflow: auto;
     }
 
     .navigation .right.ui.inverted.menu {
