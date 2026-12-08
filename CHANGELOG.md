@@ -18,11 +18,12 @@ the release is prepared. Do not rewrite audited release history.
 
 ## [Unreleased]
 
-## [0.2.107] — 2026-12-01
+## [0.2.107] — 2026-12-08
 
 - Improve distributed search responsiveness by racing parent candidates outside the server loop and brokering fallback replies through the server.
 - Keep More navigation readable in dark themes and update Rust, Web, dashboard, and client dependencies, including security fixes.
 - Install pinned ripgrep without depending on Ubuntu package mirrors during release preflight, and default manual CI/release dispatches to their hosted actions.
+- Refresh the Web, dashboard, and TypeScript client dependency groups and the Rust `toml` crate to current patched releases.
 
 ## [0.2.104] — 2026-11-13
 
