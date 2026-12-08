@@ -12,25 +12,21 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout@v6
         with:
           persist-credentials: false
-      - name: Install only missing preflight tools
+      - name: Install pinned ripgrep when missing
         run: |
-          missing_tools=()
-          for tool in rg git python3; do
+          for tool in git python3 cargo; do
             if ! command -v "$tool" >/dev/null 2>&1; then
-              case "$tool" in
-                rg) missing_tools+=(ripgrep) ;;
-                *) missing_tools+=("$tool") ;;
-              esac
+              printf 'Hosted runner is missing required preflight tool %s.\n' "$tool" >&2
+              exit 1
             fi
           done
 
-          if ((${#missing_tools[@]} == 0)); then
-            echo "All release preflight tools are already available."
-            exit 0
+          if command -v rg >/dev/null 2>&1; then
+            echo "ripgrep is already available."
+          else
+            tool_root="$RUNNER_TEMP/slskr-preflight-tools"
+            cargo install ripgrep --version 14.1.1 --locked --root "$tool_root"
+            printf '%s\n' "$tool_root/bin" >> "$GITHUB_PATH"
           fi
-
-          scripts/configure-ubuntu-apt-mirrors.sh
-          sudo apt-get -o Acquire::Queue-Mode=access -o Acquire::Retries=3 update --error-on=any
-          sudo apt-get install -y --no-install-recommends "${missing_tools[@]}"
       - name: Validate release and packaging policy before compilation
         run: scripts/check-release-preflight.sh
