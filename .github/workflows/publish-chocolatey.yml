@@ -189,6 +189,9 @@ jobs:
           $vc = $packedManifest.SelectSingleNode('//*[local-name()="dependency" and @id="vcredist140"]')
           $needsRuntime = [version](($env:PACKAGE_VERSION -split '[-+]')[0]) -lt [version]'0.2.84'
           if ($needsRuntime -ne ($null -ne $vc)) { throw 'Package Visual C++ runtime dependency does not match its binary generation' }
+          $projectUrl = $packedManifest.SelectSingleNode('//*[local-name()="projectUrl"]').InnerText.TrimEnd('/')
+          $projectSourceUrl = $packedManifest.SelectSingleNode('//*[local-name()="projectSourceUrl"]').InnerText.TrimEnd('/')
+          if (-not $projectSourceUrl -or $projectSourceUrl -eq $projectUrl) { throw 'projectSourceUrl must point at the source tree, not repeat projectUrl' }
           $releaseUrlPattern = 'https://github\.com/[^/]+/[^/]+/releases/download/' + [regex]::Escape($env:RELEASE_TAG)
           if ($installScript -notmatch $releaseUrlPattern) {
             throw "nupkg installer does not contain a fully qualified release URL for $env:RELEASE_TAG"
