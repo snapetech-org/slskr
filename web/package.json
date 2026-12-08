@@ -65,7 +65,7 @@
   "overrides": {
     "css-select": "^3.1.0",
     "css-what": "^5.0.1",
-    "ws": "^8.18.0",
+    "ws": "^8.23.1",
     "lodash-es": "^4.18.1",
     "deepmerge-ts": "8.0.1",
     "js-yaml": "4.3.2",
@@ -73,7 +73,7 @@
     "follow-redirects": "1.16.2",
     "zod": "4.6.7",
     "undici": "8.12.2",
-    "minimatch": "11.0.5",
+    "minimatch": "11.0.10",
     "glob": "14.0.4",
     "eslint-plugin-import": {
       "minimatch": {
