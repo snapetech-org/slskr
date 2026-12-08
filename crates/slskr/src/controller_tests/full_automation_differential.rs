@@ -200,11 +200,14 @@ pub(super) async fn controller_api_differential_automation_compat_routes_use_exp
     ] {
         let response = crate::route_http_request(method, &path, None, "", &state)
             .await
-            .unwrap_or_else(|error| panic!("{method} {path}: {error}"));
+            .unwrap_or_else(|error| panic!("{method} request failed: {error}"));
         if !path.contains("/transfers/uploads/peer1/1")
             && !path.contains("/transfers/downloads/peer1/1")
         {
-            assert_ne!(response.status, "404 Not Found", "{method} {path}");
+            assert_ne!(
+                response.status, "404 Not Found",
+                "{method} request returned 404"
+            );
         }
     }
 

@@ -1,13 +1,25 @@
 use super::fixtures::*;
 
 const ADMIN_USERNAME: &str = "admin";
-const ADMIN_PASSWORD: &str = "admin-password";
 
-fn auth_env() -> MapEnv {
+fn test_password() -> String {
+    format!("admin-{}", uuid::Uuid::new_v4())
+}
+
+fn auth_env(password: &str) -> MapEnv {
     MapEnv::default()
         .with("SLSKR_AUTH_DISABLED", "false")
         .with("SLSKD_USERNAME", ADMIN_USERNAME)
-        .with("SLSKD_PASSWORD", ADMIN_PASSWORD)
+        .with("SLSKD_PASSWORD", password)
+}
+
+fn login_body(password: &str, remember: bool) -> String {
+    serde_json::json!({
+        "username": ADMIN_USERNAME,
+        "password": password,
+        "rememberMe": remember,
+    })
+    .to_string()
 }
 
 async fn login(state: &crate::AppState, body: &str) -> crate::HttpResponse {
@@ -40,13 +52,10 @@ fn claims(state: &crate::AppState, token: &str) -> crate::utils::AdminJwtClaims 
 
 #[tokio::test]
 async fn normal_login_keeps_the_standard_lifetime() {
-    let (state, _commands) = test_state_with_env(auth_env());
+    let password = test_password();
+    let (state, _commands) = test_state_with_env(auth_env(&password));
 
-    let response = login(
-        &state,
-        r#"{"username":"admin","password":"admin-password"}"#,
-    )
-    .await;
+    let response = login(&state, &login_body(&password, false)).await;
     assert_eq!(response.status, "200 OK");
     let claims = claims(&state, &token_from(&response));
     assert!(!claims.remember);
@@ -58,13 +67,10 @@ async fn normal_login_keeps_the_standard_lifetime() {
 
 #[tokio::test]
 async fn remembered_login_issues_a_long_lived_remembered_token() {
-    let (state, _commands) = test_state_with_env(auth_env());
+    let password = test_password();
+    let (state, _commands) = test_state_with_env(auth_env(&password));
 
-    let response = login(
-        &state,
-        r#"{"username":"admin","password":"admin-password","rememberMe":true}"#,
-    )
-    .await;
+    let response = login(&state, &login_body(&password, true)).await;
     assert_eq!(response.status, "200 OK");
     let claims = claims(&state, &token_from(&response));
     assert!(claims.remember);
@@ -76,12 +82,9 @@ async fn remembered_login_issues_a_long_lived_remembered_token() {
 
 #[tokio::test]
 async fn session_refresh_preserves_the_remembered_category() {
-    let (state, _commands) = test_state_with_env(auth_env());
-    let response = login(
-        &state,
-        r#"{"username":"admin","password":"admin-password","rememberMe":true}"#,
-    )
-    .await;
+    let password = test_password();
+    let (state, _commands) = test_state_with_env(auth_env(&password));
+    let response = login(&state, &login_body(&password, true)).await;
     let token = token_from(&response);
     let authorization = format!("Bearer {token}");
 
@@ -108,7 +111,7 @@ async fn session_refresh_preserves_the_remembered_category() {
 
 #[tokio::test]
 async fn session_refresh_requires_a_valid_bearer_token() {
-    let (state, _commands) = test_state_with_env(auth_env());
+    let (state, _commands) = test_state_with_env(auth_env(&test_password()));
 
     let response = crate::route_dispatch::route_http_request_with_headers(
         "POST",
@@ -125,12 +128,9 @@ async fn session_refresh_requires_a_valid_bearer_token() {
 
 #[tokio::test]
 async fn session_refresh_rejects_tokens_after_a_web_auth_credential_change() {
-    let (state, _commands) = test_state_with_env(auth_env());
-    let response = login(
-        &state,
-        r#"{"username":"admin","password":"admin-password","rememberMe":true}"#,
-    )
-    .await;
+    let password = test_password();
+    let (state, _commands) = test_state_with_env(auth_env(&password));
+    let response = login(&state, &login_body(&password, true)).await;
     let token = token_from(&response);
     assert!(claims(&state, &token).auth_epoch.is_some());
 
@@ -174,7 +174,7 @@ async fn session_refresh_rejects_tokens_after_a_web_auth_credential_change() {
 
 #[tokio::test]
 async fn session_refresh_rejects_legacy_tokens_without_a_credential_binding() {
-    let (state, _commands) = test_state_with_env(auth_env());
+    let (state, _commands) = test_state_with_env(auth_env(&test_password()));
     let (token, claims) = crate::utils::issue_admin_jwt(
         &state.config.controller_web_jwt_key,
         state.config.controller_profile,
@@ -206,11 +206,12 @@ async fn session_refresh_rejects_legacy_tokens_without_a_credential_binding() {
 
 #[tokio::test]
 async fn session_refresh_rejects_oidc_tokens_without_provider_revalidation() {
-    let (state, _commands) = test_state_with_env(auth_env());
+    let password = test_password();
+    let (state, _commands) = test_state_with_env(auth_env(&password));
     let auth_epoch = crate::utils::web_auth_epoch(
         &state.config.controller_web_jwt_key,
         ADMIN_USERNAME,
-        ADMIN_PASSWORD,
+        &password,
     );
     let (token, _) = crate::utils::issue_oidc_admin_jwt(
         &state.config.controller_web_jwt_key,
@@ -239,12 +240,9 @@ async fn session_refresh_rejects_oidc_tokens_without_provider_revalidation() {
 
 #[tokio::test]
 async fn scheduled_rotation_revocation_revokes_the_old_token() {
-    let (state, _commands) = test_state_with_env(auth_env());
-    let response = login(
-        &state,
-        r#"{"username":"admin","password":"admin-password"}"#,
-    )
-    .await;
+    let password = test_password();
+    let (state, _commands) = test_state_with_env(auth_env(&password));
+    let response = login(&state, &login_body(&password, false)).await;
     let token = token_from(&response);
     let session_claims = claims(&state, &token);
 
