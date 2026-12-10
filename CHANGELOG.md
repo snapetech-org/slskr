@@ -18,6 +18,11 @@ the release is prepared. Do not rewrite audited release history.
 
 ## [Unreleased]
 
+## [0.2.108] — 2026-12-10
+
+- Fix reachable Go WebSocket frame-mask weakness and add daily multi-ecosystem vulnerability checks; the Go SDK now requires Go 1.26 to retain patched dependencies.
+- Rebuild the versioned multi-architecture container with current Ubuntu package security updates, addressing the two patchable Medium `tar` CVEs found in v0.2.107.
+
 ## [0.2.107] — 2026-12-08
 
 - Improve distributed search responsiveness by racing parent candidates outside the server loop and brokering fallback replies through the server.
