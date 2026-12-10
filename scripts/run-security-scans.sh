@@ -6,8 +6,8 @@ repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$repo_root"
 
 required="${SLSKR_SECURITY_SCANS_REQUIRED:-0}"
-semgrep_image="${SLSKR_SEMGREP_IMAGE:-semgrep/semgrep:1.167.0}"
-trivy_image="${SLSKR_TRIVY_IMAGE:-aquasec/trivy:0.76.2}"
+semgrep_image="${SLSKR_SEMGREP_IMAGE:-semgrep/semgrep:1.188.0}"
+trivy_image="${SLSKR_TRIVY_IMAGE:-aquasec/trivy:0.77.0}"
 external_reference_relative=""
 status=0
 

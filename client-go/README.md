@@ -2,6 +2,8 @@
 
 Go client library for the independent slskr HTTP API.
 
+Requires Go 1.26 or newer.
+
 ## Features
 
 - ✅ Context-aware HTTP client

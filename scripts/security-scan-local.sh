@@ -87,7 +87,7 @@ semgrep_run() {
   elif command -v semgrep >/dev/null 2>&1; then
     semgrep "${args[@]}" "${targets[@]}"
   elif command -v docker >/dev/null 2>&1; then
-    local image="semgrep/semgrep:latest"
+    local image="semgrep/semgrep:1.188.0"
     if ! docker image inspect "$image" >/dev/null 2>&1; then
       [[ "${SEMGREP_OFFLINE:-0}" == 0 ]] || { echo "Semgrep image is not cached for offline mode." >&2; return 127; }
       docker pull "$image"
@@ -120,7 +120,7 @@ trivy_run() {
   if command -v trivy >/dev/null 2>&1; then
     trivy "${args[@]}" .
   elif command -v docker >/dev/null 2>&1; then
-    local image="aquasec/trivy:0.76.2"
+    local image="aquasec/trivy:0.77.0"
     local cache_dir="${TRIVY_CACHE_DIR:-${XDG_CACHE_HOME:-$HOME/.cache}/trivy}"
     mkdir -p "$cache_dir"
     if ! docker image inspect "$image" >/dev/null 2>&1; then

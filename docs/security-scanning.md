@@ -8,12 +8,14 @@ The scanner discovers inputs from Git's tracked and non-ignored file list, so sc
 
 The installed pre-commit hook runs Semgrep on staged source/config files; Trivy runs during full local scans and any configured CI workflow.
 
-An existing Semgrep workflow remains in place; this local setup supplements it.
+`.github/workflows/security-audit.yml` runs the complete dependency, source, and published-container audit daily and supports manual dispatch. It checks RustSec, Go vulnerability reachability, all three npm lockfiles, Python requirements, source/config secrets, dependency manifests, deployment configuration, and both current public GHCR image architectures. It uses public GitHub-hosted runners with read-only repository permissions and no secrets.
 
-An existing Trivy filesystem or local scan remains in place; this local wrapper does not replace it.
+The ordinary CI SDK gate also runs pinned `govulncheck` against the Go client. Its module baseline is Go 1.26 to retain fixes in `golang.org/x/net`; use the current patched Go toolchain when building the client. The daily workflow provides a fresh advisory-database check even when no source changes or dependency update PRs arrive.
 
 Scans report findings without failing by default so existing findings can be triaged. Set `SEMGREP_FAIL_ON_FINDINGS=1` or `TRIVY_EXIT_CODE=1` to make a local scan fail on findings. Trivy downloads its vulnerability and check databases automatically; use `TRIVY_OFFLINE=1` only after those databases are cached. The default timeout is 20 minutes for slow first downloads; set `TRIVY_TIMEOUT` to change it.
 
-Run `./scripts/update-security-tools.sh` to refresh the local Semgrep package cache, pull the current Semgrep fallback image, and refresh Trivy's database. The standalone Semgrep and Trivy workflows are manually dispatched on `main`; the release gate also runs the pinned scanner images in required mode.
+Run `./scripts/update-security-tools.sh` to refresh the local Semgrep package cache, pull the current Semgrep fallback image, and refresh Trivy's database. The standalone Semgrep and Trivy workflows are manually dispatched on `main`; the release gate and scheduled audit also run the pinned scanner images in required mode.
+
+`govulncheck` reports vulnerabilities reachable through the Go program's call graph. Its module-only mode can also list findings in packages that are present in a required module but not called by this client; review those separately before changing the Go SDK's minimum toolchain or adding overrides.
 
 Semgrep uses the POSIX I/O backend by default for compatibility with restricted Linux runners. Set `SEMGREP_EIO_BACKEND` only if your runner needs a different backend.

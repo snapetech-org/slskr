@@ -1,0 +1,81 @@
+# Runner policy: compatible GitHub-hosted runners by default
+name: Scheduled Security Audit
+
+on:
+  schedule:
+    - cron: '37 9 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-audit-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    name: Current dependency and source audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      CARGO_AUDIT_VERSION: 0.22.1
+      SLSKR_SECURITY_SCANS_REQUIRED: '1'
+      SLSKR_SEMGREP_IMAGE: semgrep/semgrep:1.188.0
+      SLSKR_TRIVY_IMAGE: aquasec/trivy:0.77.0
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: dtolnay/rust-toolchain@29eef336d9b2848a0b548edc03f92a220660cdb8 # dtolnay/rust-toolchain@stable
+        with:
+          toolchain: 1.94.0
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # actions/setup-node@v7.1.0
+        with:
+          node-version: '22.23.4'
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # actions/setup-go@v7.1.0
+        with:
+          go-version: '1.27.5'
+          cache-dependency-path: client-go/go.sum
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+
+      - name: Install cargo-audit
+        run: cargo install cargo-audit --version "$CARGO_AUDIT_VERSION" --locked
+
+      # RUSTSEC-2023-0071 remains separately reviewed: this dependency path
+      # verifies provider public keys and performs no RSA private-key operation.
+      - name: Audit Rust dependencies
+        run: cargo audit --ignore RUSTSEC-2023-0071
+
+      - name: Audit Go dependency reachability
+        working-directory: client-go
+        run: go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./...
+
+      - name: Audit JavaScript dependency trees
+        run: |
+          scripts/check-web-audit.sh web
+          scripts/check-web-audit.sh dashboard
+          scripts/check-web-audit.sh client-ts
+
+      - name: Audit source, deployment, secrets, and Python dependencies
+        run: scripts/run-security-scans.sh
+
+      - name: Scan the current published GHCR image
+        run: |
+          cache_dir="$RUNNER_TEMP/slskr-trivy-cache"
+          mkdir -p "$cache_dir"
+          for platform in linux/amd64 linux/arm64; do
+            docker run --rm --user "$(id -u):$(id -g)" \
+              -e HOME=/tmp -e TRIVY_CACHE_DIR=/trivy-cache \
+              -v "$cache_dir:/trivy-cache" \
+              "$SLSKR_TRIVY_IMAGE" \
+              image --platform "$platform" --image-src remote --scanners vuln \
+              --severity MEDIUM,HIGH,CRITICAL --ignore-unfixed --exit-code 1 \
+              ghcr.io/snapetech/slskr:latest
+          done

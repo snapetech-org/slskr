@@ -7,8 +7,8 @@ env:
   CARGO_AUDIT_VERSION: 0.22.1
   CARGO_AUDIT_CACHE_SCHEMA: v2
   SLSKR_SECURITY_SCANS_REQUIRED: '1'
-  SLSKR_SEMGREP_IMAGE: semgrep/semgrep:1.167.0
-  SLSKR_TRIVY_IMAGE: aquasec/trivy:0.76.2
+  SLSKR_SEMGREP_IMAGE: semgrep/semgrep:1.188.0
+  SLSKR_TRIVY_IMAGE: aquasec/trivy:0.77.0
 
 on:
   workflow_dispatch:
@@ -190,7 +190,7 @@ jobs:
         run: npm install --global npm@12.2.2 --no-audit --no-fund
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # actions/setup-go@v7.1.0
         with:
-          go-version: '1.25.x'
+          go-version: '1.27.5'
           cache-dependency-path: client-go/go.sum
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # actions/setup-python@v7.1.0
         with:

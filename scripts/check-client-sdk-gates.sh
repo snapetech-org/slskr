@@ -46,7 +46,12 @@ print(f"NATIVE_TESTS_PASSED={passed}")
   }
 
   if command -v go >/dev/null 2>&1; then
-    (cd client-go && go test -json -mod=readonly ./... | count_go_test_events)
+    (
+      cd client-go
+      go test -json -mod=readonly ./... | count_go_test_events
+      section "Go vulnerability reachability scan"
+      go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./...
+    )
     return
   fi
 
@@ -57,12 +62,21 @@ print(f"NATIVE_TESTS_PASSED={passed}")
       -e GOMODCACHE=/tmp/go-mod \
       -v "$repo_root/client-go:/src" \
       -w /src \
-      golang:1.23 \
+      golang:1.27.5 \
       go test -json -mod=readonly ./... | count_go_test_events
+    section "Go vulnerability reachability scan"
+    docker run --rm \
+      --user "$(id -u):$(id -g)" \
+      -e GOCACHE=/tmp/go-build \
+      -e GOMODCACHE=/tmp/go-mod \
+      -v "$repo_root/client-go:/src" \
+      -w /src \
+      golang:1.27.5 \
+      go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./...
     return
   fi
 
-  printf 'go is not installed and docker fallback is unavailable; cannot run Go client tests.\n' >&2
+  printf 'go is not installed and docker fallback is unavailable; cannot run Go client checks.\n' >&2
   exit 1
 }
 

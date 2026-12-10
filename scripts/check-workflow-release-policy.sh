@@ -191,8 +191,8 @@ if rg -n 'go install "github.com/rhysd/actionlint/cmd/actionlint@latest"|go inst
 fi
 
 for workflow in .github/workflows/ci.yml .github/workflows/release.yml; do
-  if ! rg -n -F "go-version: '1.25.x'" "$workflow" >/dev/null; then
-    printf 'workflow release policy check failed: actionlint v1.7.12 requires Go 1.25 or newer: %s\n' "$workflow" >&2
+  if ! rg -n -F "go-version: '1.27.5'" "$workflow" >/dev/null; then
+    printf 'workflow release policy check failed: current Go security checks require Go 1.27.5: %s\n' "$workflow" >&2
     status=1
   fi
 done
