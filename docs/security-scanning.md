@@ -10,6 +10,8 @@ The installed pre-commit hook runs Semgrep on staged source/config files; Trivy 
 
 `.github/workflows/security-audit.yml` runs the complete dependency, source, and published-container audit daily and supports manual dispatch. It checks RustSec, Go vulnerability reachability, all three npm lockfiles, Python requirements, source/config secrets, dependency manifests, deployment configuration, and both current public GHCR image architectures. It uses public GitHub-hosted runners with read-only repository permissions and no secrets.
 
+The stable release publisher also scans each versioned GHCR image architecture for fixable Medium-or-higher vulnerabilities before mirroring the release to Docker Hub.
+
 The ordinary CI SDK gate also runs pinned `govulncheck` against the Go client. Its module baseline is Go 1.26 to retain fixes in `golang.org/x/net`; use the current patched Go toolchain when building the client. The daily workflow provides a fresh advisory-database check even when no source changes or dependency update PRs arrive.
 
 Scans report findings without failing by default so existing findings can be triaged. Set `SEMGREP_FAIL_ON_FINDINGS=1` or `TRIVY_EXIT_CODE=1` to make a local scan fail on findings. Trivy downloads its vulnerability and check databases automatically; use `TRIVY_OFFLINE=1` only after those databases are cached. The default timeout is 20 minutes for slow first downloads; set `TRIVY_TIMEOUT` to change it.

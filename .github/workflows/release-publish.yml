@@ -715,6 +715,8 @@ jobs:
       )
     needs: metadata
     runs-on: ubuntu-24.04
+    env:
+      SLSKR_TRIVY_IMAGE: aquasec/trivy:0.77.0
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -789,6 +791,20 @@ jobs:
         env:
           IMAGE: ghcr.io/snapetech/slskr:${{ needs.metadata.outputs.release_version }}
         run: docker buildx imagetools inspect "$IMAGE"
+      - name: Scan GHCR release image for fixable vulnerabilities
+        env:
+          IMAGE: ghcr.io/snapetech/slskr:${{ needs.metadata.outputs.release_version }}
+        run: |
+          cache_dir="$RUNNER_TEMP/slskr-trivy-cache"
+          mkdir -p "$cache_dir"
+          for platform in linux/amd64 linux/arm64; do
+            docker run --rm --user "$(id -u):$(id -g)" \
+              -e HOME=/tmp -e TRIVY_CACHE_DIR=/trivy-cache \
+              -v "$cache_dir:/trivy-cache" \
+              "$SLSKR_TRIVY_IMAGE" \
+              image --platform "$platform" --image-src remote --scanners vuln \
+              --severity MEDIUM,HIGH,CRITICAL --ignore-unfixed --exit-code 1 "$IMAGE"
+          done
       # Keep both registries on the same verified release before completing it.
       - name: Build and push (Docker Hub)
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # docker/build-push-action@v7
