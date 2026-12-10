@@ -819,6 +819,20 @@ jobs:
             BUILD_DATE=${{ github.event.release.published_at || github.run_id }}
           tags: ${{ steps.tags.outputs.dockerhub }}
           cache-from: type=gha
+      - name: Scan Docker Hub release image for fixable vulnerabilities
+        env:
+          IMAGE: snapetech/slskr:${{ needs.metadata.outputs.release_version }}
+        run: |
+          cache_dir="$RUNNER_TEMP/slskr-trivy-cache"
+          mkdir -p "$cache_dir"
+          for platform in linux/amd64 linux/arm64; do
+            docker run --rm --user "$(id -u):$(id -g)" \
+              -e HOME=/tmp -e TRIVY_CACHE_DIR=/trivy-cache \
+              -v "$cache_dir:/trivy-cache" \
+              "$SLSKR_TRIVY_IMAGE" \
+              image --platform "$platform" --image-src remote --scanners vuln \
+              --severity MEDIUM,HIGH,CRITICAL --ignore-unfixed --exit-code 1 "$IMAGE"
+          done
       - name: Smoke-test published container shutdown
         env:
           IMAGE: ghcr.io/snapetech/slskr:${{ needs.metadata.outputs.release_version }}

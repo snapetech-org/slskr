@@ -70,12 +70,14 @@ jobs:
         run: |
           cache_dir="$RUNNER_TEMP/slskr-trivy-cache"
           mkdir -p "$cache_dir"
-          for platform in linux/amd64 linux/arm64; do
-            docker run --rm --user "$(id -u):$(id -g)" \
-              -e HOME=/tmp -e TRIVY_CACHE_DIR=/trivy-cache \
-              -v "$cache_dir:/trivy-cache" \
-              "$SLSKR_TRIVY_IMAGE" \
-              image --platform "$platform" --image-src remote --scanners vuln \
-              --severity MEDIUM,HIGH,CRITICAL --ignore-unfixed --exit-code 1 \
-              ghcr.io/snapetech/slskr:latest
+          for image in ghcr.io/snapetech/slskr:latest docker.io/snapetech/slskr:latest; do
+            for platform in linux/amd64 linux/arm64; do
+              docker run --rm --user "$(id -u):$(id -g)" \
+                -e HOME=/tmp -e TRIVY_CACHE_DIR=/trivy-cache \
+                -v "$cache_dir:/trivy-cache" \
+                "$SLSKR_TRIVY_IMAGE" \
+                image --platform "$platform" --image-src remote --scanners vuln \
+                --severity MEDIUM,HIGH,CRITICAL --ignore-unfixed --exit-code 1 \
+                "$image"
+            done
           done
