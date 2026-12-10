@@ -1,12 +1,12 @@
 ---
 category: security
-audience: users
+audience: operators
 area: dependencies
-action: none
+action: Upgrade Go SDK consumers to Go 1.26 or newer.
 breaking: true
 ---
-Security hardening for the Go SDK:
+Security hardening for the Go SDK and routine audits:
 
-- Updated Gorilla WebSocket to the upstream cryptographic mask-key fix, replacing `math/rand` with `crypto/rand` for client frames.
-- Updated `golang.org/x/net` to v0.62.0 to clear its high severity advisories; the Go SDK minimum is now Go 1.26.
-- Added `govulncheck` to routine Go SDK validation and a daily hosted security audit across Rust, Go, JavaScript, Python, source, deployment files, and both published GHCR architectures. Pinned Semgrep CE and Trivy scanners to their current releases at audit time.
+- Replaced `math/rand` WebSocket frame masks with `crypto/rand` using the upstream fix.
+- Requires Go 1.26 to use patched `golang.org/x/net`; SDK consumers must upgrade.
+- Added reachable-code `govulncheck` and daily Rust, Go, npm, Python, source, deployment, and dual-architecture image audits.
