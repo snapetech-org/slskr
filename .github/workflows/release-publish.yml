@@ -778,6 +778,7 @@ jobs:
         with:
           file: packaging/docker/release.Dockerfile
           platforms: linux/amd64,linux/arm64
+          pull: true
           push: true
           build-args: |
             VERSION=${{ needs.metadata.outputs.release_version }}
@@ -811,6 +812,7 @@ jobs:
         with:
           file: packaging/docker/release.Dockerfile
           platforms: linux/amd64,linux/arm64
+          pull: true
           push: true
           build-args: |
             VERSION=${{ needs.metadata.outputs.release_version }}
