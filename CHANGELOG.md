@@ -18,6 +18,12 @@ the release is prepared. Do not rewrite audited release history.
 
 ## [Unreleased]
 
+## [0.2.109] — 2026-12-14
+
+- Keep the example configuration on the per-user state directory by default and identify the controller YAML path when startup cannot inspect it.
+- Refresh Rust, Web, dashboard, and GitHub Actions dependencies.
+- Pull the current Ubuntu base for release containers and apply available package updates for CVE-2026-102010.
+
 ## [0.2.108] — 2026-12-10
 
 - Fix reachable Go WebSocket frame-mask weakness and add daily multi-ecosystem vulnerability checks; the Go SDK now requires Go 1.26 to retain patched dependencies.
