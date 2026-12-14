@@ -3,6 +3,17 @@
 Start with the daemon log and the System status views in the Web UI. Protect
 credentials and API tokens when sharing diagnostic output.
 
+## Startup fails to inspect controller YAML
+
+slskr checks for `slskd.yml` inside its state directory during startup. If
+that check reports permission denied after copying an older example into
+`~/.config/slskr/config.toml`, remove `state_dir = "/var/lib/slskr"` from
+`[app]` in your user config. This restores the default of
+`${XDG_STATE_HOME:-$HOME/.local/state}/slskr`. If you set `SLSKR_STATE_DIR`
+or `SLSKD_APP_DIR`, update or unset that override as well. For an intentional
+system service, verify that its service account owns the configured state
+directory.
+
 ## The Web UI does not open
 
 Check that the process is running and that the configured HTTP address is

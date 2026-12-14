@@ -24,7 +24,10 @@ force_share_scan = false
 
 [app]
 http_bind = "127.0.0.1:5030"
-state_dir = "/var/lib/slskr"
+# Defaults to $XDG_STATE_HOME/slskr or ~/.local/state/slskr.
+# Set this only to override the default with a directory writable by slskr.
+# System service packages set SLSKR_STATE_DIR=/var/lib/slskr in their unit.
+# state_dir = "/var/lib/slskr"
 auto_connect = false
 reconnect = true
 reconnect_seconds = 30

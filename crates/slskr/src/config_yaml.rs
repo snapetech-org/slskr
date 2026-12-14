@@ -822,7 +822,12 @@ pub(super) fn controller_yaml_environment(
         Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
             return Ok(BTreeMap::new());
         }
-        Err(error) => return Err(format!("failed to inspect controller YAML: {error}")),
+        Err(error) => {
+            return Err(format!(
+                "failed to inspect controller YAML at {}: {error}",
+                path.display()
+            ));
+        }
     };
     if metadata.file_type().is_symlink() || !metadata.is_file() {
         return Err("controller YAML must be a regular file".to_owned());
