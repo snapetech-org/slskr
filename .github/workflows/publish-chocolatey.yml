@@ -81,7 +81,8 @@ jobs:
           if ([string]::IsNullOrWhiteSpace($env:CHOCO_API_KEY)) { throw 'CHOCO_API_KEY is required for publication' }
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: ${{ inputs.tag }}
+          ref: ${{ inputs.release_workflow_call && inputs.tag || github.sha }}
+          persist-credentials: false
           fetch-depth: 1
       - name: Download release asset
         shell: pwsh
@@ -146,6 +147,8 @@ jobs:
           $nuspecPath = 'packaging\chocolatey\slskr.nuspec'
           $nuspec = Get-Content $nuspecPath -Raw
           $nuspec = $nuspec -replace '<version>[^<]+</version>', "<version>$env:PACKAGE_VERSION</version>"
+          $notes = "https://github.com/$env:GITHUB_REPOSITORY/releases/tag/$([Uri]::EscapeDataString($env:RELEASE_TAG))"
+          $nuspec = $nuspec -replace '<releaseNotes>[^<]+</releaseNotes>', "<releaseNotes>$notes</releaseNotes>"
           Set-Content $nuspecPath $nuspec
           [xml]$manifest = Get-Content $nuspecPath -Raw
           $manager = [Xml.XmlNamespaceManager]::new($manifest.NameTable)
@@ -189,6 +192,13 @@ jobs:
           $vc = $packedManifest.SelectSingleNode('//*[local-name()="dependency" and @id="vcredist140"]')
           $needsRuntime = [version](($env:PACKAGE_VERSION -split '[-+]')[0]) -lt [version]'0.2.84'
           if ($needsRuntime -ne ($null -ne $vc)) { throw 'Package Visual C++ runtime dependency does not match its binary generation' }
+          if ($vc -and ($vc.GetAttribute('version') -replace '\s') -notin @('14.0', '[14.0,)', '14.0.0', '[14.0.0,)')) { throw 'Missing legacy Visual C++ runtime minimum version' }
+          $iconUrl = $packedManifest.SelectSingleNode('//*[local-name()="iconUrl"]').InnerText
+          if ($iconUrl -notlike 'https://cdn.jsdelivr.net/*') { throw 'Missing Chocolatey CDN icon URL' }
+          $notes = $packedManifest.SelectSingleNode('//*[local-name()="releaseNotes"]').InnerText
+          if ($notes -ne "https://github.com/$env:GITHUB_REPOSITORY/releases/tag/$([Uri]::EscapeDataString($env:RELEASE_TAG))") {
+            throw 'Chocolatey release notes do not link to the packaged release'
+          }
           $projectUrl = $packedManifest.SelectSingleNode('//*[local-name()="projectUrl"]').InnerText.TrimEnd('/')
           $projectSourceUrl = $packedManifest.SelectSingleNode('//*[local-name()="projectSourceUrl"]').InnerText.TrimEnd('/')
           if (-not $projectSourceUrl -or $projectSourceUrl -eq $projectUrl) { throw 'projectSourceUrl must point at the source tree, not repeat projectUrl' }
@@ -198,6 +208,25 @@ jobs:
           }
           if ($installScript -notmatch '\$checksum\s*=\s*"[0-9a-fA-F]{64}"') {
             throw "nupkg installer does not contain a SHA-256 checksum"
+          }
+      - name: Install and uninstall the packaged release
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $source = (Resolve-Path release-assets).Path
+          if ([version](($env:PACKAGE_VERSION -split '[-+]')[0]) -lt [version]'0.2.84') {
+            $source += ';https://community.chocolatey.org/api/v2/'
+          }
+          choco install slskr --version $env:PACKAGE_VERSION --source "$source" --yes --no-progress
+          if ($LASTEXITCODE -ne 0) { throw 'Chocolatey could not install the packaged release' }
+          $tools = Join-Path $env:ChocolateyInstall 'lib/slskr/tools'
+          $binary = Get-ChildItem -LiteralPath $tools -Filter 'slskr.exe' -Recurse -File | Select-Object -First 1
+          if (-not $binary) { throw 'Chocolatey did not extract slskr.exe' }
+          & $binary.FullName version
+          if ($LASTEXITCODE -ne 0) { throw 'The installed slskR executable could not run' }
+          choco uninstall slskr --yes --no-progress
+          if ($LASTEXITCODE -ne 0 -or (Test-Path -LiteralPath $tools)) {
+            throw 'Chocolatey did not remove the installed package'
           }
       - name: Respect the pending first-package review
         if: inputs.publish && inputs.defer_initial_review

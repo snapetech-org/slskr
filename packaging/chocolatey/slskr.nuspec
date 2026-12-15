@@ -19,7 +19,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <tags>slskr soulseek p2p daemon</tags>
     <summary>Rust Soulseek daemon with bundled Web UI</summary>
-    <description>slskR is a Rust Soulseek daemon with an HTTP API and bundled Web UI.</description>
+    <description>slskR is a Rust Soulseek daemon with an HTTP API and bundled web interface. This package installs the portable Windows x64 binary. Run `slskr` from a terminal and follow the documentation to configure your Soulseek account and open the web interface.</description>
   </metadata>
   <files>
     <file src="tools\**" target="tools" />
