@@ -419,7 +419,7 @@ const SearchesListView = ({ actions, inputRef, state }) => {
         storageKey="slskr.search.section.albumCompletion"
         title={interfaceText("Album Completion")}
        {...interfaceTextProps("Album Completion")}>
-        <AlbumCompletionPanel disabled={!normalizedServer.isConnected} />
+        <AlbumCompletionPanel disabled={!normalizedServer.isConnected} onSearch={(search) => create({ navigate: true, search })} />
       </CollapsibleSection>
     </>
   );

@@ -1,3 +1,4 @@
+import TrackRepair from './TrackRepair';
 import LocalizedText, { LocalizedPluralText } from "../Shared/LocalizedText";
 import { interfaceText, interfaceTextProps, useInterfaceLanguage } from "../../lib/interfaceLocale";
 import { fetchAlbumCompletion } from '../../lib/musicBrainz';
@@ -35,7 +36,7 @@ const normalizeAlbum = (album, index) => ({
   tracks: asRecords(album.tracks),
 });
 
-const AlbumCompletionPanel = ({ disabled }) => {
+const AlbumCompletionPanel = ({ disabled, onSearch }) => {
   useInterfaceLanguage();
   useRegionalFormat();
   const [albums, setAlbums] = useState([]);
@@ -99,6 +100,7 @@ const AlbumCompletionPanel = ({ disabled }) => {
         raised
       >
         <Header as="h4"><LocalizedText source={"Album completion status"} /></Header>
+        <TrackRepair disabled onSearch={onSearch} />
         <p><LocalizedText source={"Connect to the server to view album targets and track progress."} /></p>
       </Segment>
     );
@@ -129,6 +131,7 @@ const AlbumCompletionPanel = ({ disabled }) => {
         <p>
           <LocalizedText source={"No album targets yet. Resolve a MusicBrainz release or recording to start tracking completion."} /></p>
       )}
+      <TrackRepair disabled={disabled} onSearch={onSearch} />
       <div className="album-completion-list">
         {displayAlbums.map((album) => {
           const missingTracks = album.tracks.filter((track) => !track.complete);
@@ -179,6 +182,7 @@ const AlbumCompletionPanel = ({ disabled }) => {
                         key={`${album.releaseId}-${track.position}-${track.title}`}
                       >
                         <List.Content>
+                          {onSearch && track.title && <Button type="button" disabled={disabled} onClick={() => onSearch([album.artist, album.title, track.title].filter(Boolean).join(" ").slice(0, 240))}>Search this track</Button>}
                           <List.Header>
                                 {formatRegionalNumber(track.position)}. {track.title}
                             {track.matches?.length > 0 && (
