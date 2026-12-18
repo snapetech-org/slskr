@@ -321,9 +321,9 @@ dependencies = [
 
 [[package]]
 name = "chrono"
-version = "0.4.45"
+version = "0.4.46"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1aa79e62e7697b8e29b513a68abacf485adcd1fe8284a4316c5ae868e6633327"
+checksum = "5431821880927e54cba8ee9780c01a498b96e7ae3e8fc9916bdd85c073c1e8cb"
 dependencies = [
  "iana-time-zone",
  "js-sys",
@@ -1983,9 +1983,9 @@ dependencies = [
 
 [[package]]
 name = "oxixml-io"
-version = "0.1.2"
+version = "0.1.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0cd464efefda21cc79320155d69a290ee372ea26c397c6842b89950f02331ede"
+checksum = "53bf0df97d1e5fb4efaccf05f1becded35882e38259f3e588f96ec4b75b1b693"
 dependencies = [
  "oxixml-jsonld",
  "oxixml-model",
@@ -1997,9 +1997,9 @@ dependencies = [
 
 [[package]]
 name = "oxixml-iri"
-version = "0.1.2"
+version = "0.1.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "876520f85a4d66ccdbf499d8c9c501a60543ed091eefc7b475141ff1d159d94e"
+checksum = "d84b180161215c4bdae7c2a002c8a9e509746a9572f7ac8b8601f0973b78ff9d"
 dependencies = [
  "oxixml-support",
  "oxixml-text",
@@ -2007,18 +2007,18 @@ dependencies = [
 
 [[package]]
 name = "oxixml-json"
-version = "0.1.2"
+version = "0.1.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1f67b5e115e51d196afe24d03746bff61eda68bc07b45e01471db39075f5a33b"
+checksum = "6735f2b156a42c9709a7704fe99af65368b5fc6cadda0610791028a57d8d15d5"
 dependencies = [
  "oxixml-support",
 ]
 
 [[package]]
 name = "oxixml-jsonld"
-version = "0.1.2"
+version = "0.1.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "430c30b8e7efc5062803a5180c633081af4e3f2ba24f5db5309452bb0af71351"
+checksum = "84450ccdabb3191e861483d75db37d218b0a99208053b8dcd1096f75c7d73b8a"
 dependencies = [
  "oxixml-iri",
  "oxixml-json",
@@ -2028,15 +2028,15 @@ dependencies = [
 
 [[package]]
 name = "oxixml-langtag"
-version = "0.1.2"
+version = "0.1.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3480c714dfe356ccab305ebab4dd1eafd89fd9fbe0cd39ff9405e8d9987e5e89"
+checksum = "fb346eb6a10009b7bce4a6bb3d6c4ead6eb01e4360bc2938d9024f494cd99d18"
 
 [[package]]
 name = "oxixml-model"
-version = "0.1.2"
+version = "0.1.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ed3417a264362bc0ed568572be38caadf90440ae3c846b564d28fb45723e5cfd"
+checksum = "4c96f4a1651b9e32a43def59bdcd60842c70e6399690ac30dbb449b79b791161"
 dependencies = [
  "oxixml-iri",
  "oxixml-langtag",
@@ -2046,18 +2046,18 @@ dependencies = [
 
 [[package]]
 name = "oxixml-qname"
-version = "0.1.2"
+version = "0.1.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9caf21e5676e02e6c7953180af5bff88049a4f6426ffd754702d5753cae8ad8b"
+checksum = "5260cf973f437156db6c368b468cb96f146e78cd8da92650f491ac9b0f2effcf"
 dependencies = [
  "oxixml-unicode",
 ]
 
 [[package]]
 name = "oxixml-rdfxml"
-version = "0.1.2"
+version = "0.1.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b1312e2e43fd3d5caf5d27ce8a3e2b5ee955758acaf67b180d19080a59b7a925"
+checksum = "1a803fda24c63a8b8ce08b32ff67feac473733ab152779610edaa5b01781220c"
 dependencies = [
  "oxixml-iri",
  "oxixml-langtag",
@@ -2068,24 +2068,24 @@ dependencies = [
 
 [[package]]
 name = "oxixml-support"
-version = "0.1.2"
+version = "0.1.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "822ab227407d022b23cba7e0f58d9dcb31851636983f6b9852c69fa2b658bd52"
+checksum = "80ac49e69f2e1f1366216bf324f4f0b66697898c02c2769e5a610496de3278f5"
 
 [[package]]
 name = "oxixml-text"
-version = "0.1.2"
+version = "0.1.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "758208d48bd16d75ce434bbbeea2afa2054cb7b500b8ecfe552add148f1509a0"
+checksum = "4addc7f773735a5ae3e6e516a82bb949f03b995d9bd2cffe77d21db4a1b5532a"
 dependencies = [
  "oxixml-support",
 ]
 
 [[package]]
 name = "oxixml-trix"
-version = "0.1.2"
+version = "0.1.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "823cfd8559d3fb17d797fd8c0db404c8c7b31511936e40a03212bd295586f7c2"
+checksum = "70ec8c91067fe2221aa8b9d15d8743b003d4396ca266ca12a633c8b9c9a06462"
 dependencies = [
  "oxixml-model",
  "oxixml-qname",
@@ -2095,9 +2095,9 @@ dependencies = [
 
 [[package]]
 name = "oxixml-turtle"
-version = "0.1.2"
+version = "0.1.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d3bc8e4edf1d7023599feeeb09d878f78fc03f4d22495c274343959027deee89"
+checksum = "230453b013cf3928dfadac3118705d27c47639817c32b601a3519db6008ea2f0"
 dependencies = [
  "oxixml-iri",
  "oxixml-langtag",
@@ -2108,24 +2108,24 @@ dependencies = [
 
 [[package]]
 name = "oxixml-unicode"
-version = "0.1.2"
+version = "0.1.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6f4fe405939d195999b5e957038d6c66e14ee766c94a98b08309afa04548bdb6"
+checksum = "5d4da9ccce9f903338581f6f0ea34aadc1932db2b47f0f668f0ba299efb3ccd2"
 
 [[package]]
 name = "oxixml-xml"
-version = "0.1.2"
+version = "0.1.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0397a4a82dc1e65bc2392afdac9a4a134f2a7d1acedf461ecfeee3464a6ea52c"
+checksum = "214227ca0c66737aba9632d72ce865d9d019447c7e04a0b49382ec0d69da063e"
 dependencies = [
  "oxixml-support",
 ]
 
 [[package]]
 name = "oxixml-xsd"
-version = "0.1.2"
+version = "0.1.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e8ea470c30c6cefe7aa62ef4e2f09178f9042b70fc7a9a13b201f6e523a9550f"
+checksum = "6fcb556b07fc3cf181c4f76029f541c213b691fbc7c681e9b91462dee9852720"
 
 [[package]]
 name = "p256"
@@ -2376,7 +2376,7 @@ dependencies = [
  "chacha20",
  "core_detect",
  "num-traits",
- "rand 0.10.4",
+ "rand 0.10.5",
  "rand_xorshift",
  "regex-syntax",
  "rusty-fork",
@@ -2419,7 +2419,7 @@ dependencies = [
  "bytes",
  "getrandom 0.4.2",
  "lru-slab",
- "rand 0.10.4",
+ "rand 0.10.5",
  "rand_pcg",
  "ring",
  "rustc-hash",
@@ -2474,9 +2474,9 @@ dependencies = [
 
 [[package]]
 name = "rand"
-version = "0.10.4"
+version = "0.10.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8f6fa277c67e6ea590466f04c3fe82cb509f0864fe470643e5570de9514a9b11"
+checksum = "c3c39e495a89562f371647a166266ac5e2e5e1734a9961edbf41222eab2697d7"
 dependencies = [
  "chacha20",
  "getrandom 0.4.2",
@@ -2528,9 +2528,9 @@ dependencies = [
 
 [[package]]
 name = "rcgen"
-version = "0.14.10"
+version = "0.14.12"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8774e05a7d0de114588e6a28fe7e71694b82614ed569d86d8b389dfbc98b8ad8"
+checksum = "583c44c2a24fa99b42f798a62fb22a13ec819d1d381d58a424453ebfda8e724e"
 dependencies = [
  "ring",
  "rustls-pki-types",
@@ -3173,7 +3173,7 @@ dependencies = [
  "openssl",
  "oxixml-io",
  "oxixml-model",
- "rand 0.10.4",
+ "rand 0.10.5",
  "rcgen",
  "reqwest",
  "ring",
@@ -3210,7 +3210,7 @@ dependencies = [
  "flate2",
  "md5",
  "quinn",
- "rand 0.10.4",
+ "rand 0.10.5",
  "rcgen",
  "serde",
  "serde_json",
@@ -3812,7 +3812,7 @@ dependencies = [
  "http",
  "httparse",
  "log",
- "rand 0.10.4",
+ "rand 0.10.5",
  "rustls",
  "rustls-pki-types",
  "sha1",
