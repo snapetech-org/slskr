@@ -1,0 +1,34 @@
+name: Feature request
+description: Suggest a capability or improvement for slskR.
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search existing issues and Discussions for a similar request before posting.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem or need would this address?
+      description: Describe the situation and who would benefit.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you like slskR to do?
+      description: Describe the outcome you have in mind. This can be a rough idea.
+    validations:
+      required: true
+  - type: input
+    id: component
+    attributes:
+      label: Area or component (if known)
+      description: For example, daemon, Web UI, REST API, search, transfers, shares, integrations, or packaging.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives or workarounds
+      description: What do you use today, or what other approaches have you considered?
