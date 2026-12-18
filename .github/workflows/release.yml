@@ -186,7 +186,7 @@ jobs:
           toolchain: 1.94.0
           components: clippy, rustfmt
           targets: wasm32-unknown-unknown
-      - uses: Swatinem/rust-cache@eedcf2fb1c22f010a0eb66b92f378c110977f266 # Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@df37377b3192c40600c03a34012e0a8131f55926 # Swatinem/rust-cache@v2
       - name: Prefer rustup toolchain binaries
         run: dirname "$(rustup which cargo)" >> "$GITHUB_PATH"
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # actions/setup-node@v7.2.0
@@ -291,7 +291,7 @@ jobs:
           targets: |
             ${{ matrix.target }}
             wasm32-unknown-unknown
-      - uses: Swatinem/rust-cache@eedcf2fb1c22f010a0eb66b92f378c110977f266 # Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@df37377b3192c40600c03a34012e0a8131f55926 # Swatinem/rust-cache@v2
       - name: Prefer rustup toolchain binaries
         shell: bash
         run: dirname "$(rustup which cargo)" >> "$GITHUB_PATH"
