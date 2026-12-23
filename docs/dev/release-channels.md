@@ -19,7 +19,7 @@ slskdN release system, with slskR-specific package and project names.
 | Flatpak manifest | `io.github.slskd.slskr` (x86_64 and aarch64) | no Flathub publisher configured in this repository |
 | Helm | `packaging/helm/slskr` (multi-arch GHCR image) | none |
 | TrueNAS SCALE | `packaging/truenas-scale/charts/slskr` (multi-arch GHCR image) | none |
-| Unraid | `slskr.xml` (repository root; floating `latest` GHCR tag) | none |
+| Unraid | `templates/slskr.xml` (floating `latest` GHCR tag) | none |
 | Synology SPK | `packaging/synology-spk` (x86_64 or aarch64 build) | none |
 | Winget | `snapetech.slskr` (Windows x64) | `WINGETCREATE_GITHUB_TOKEN` |
 | Chocolatey | `slskr` (Windows x64) | `CHOCO_API_KEY` |
@@ -63,8 +63,9 @@ Helm, TrueNAS, Unraid, Synology, and Nix are checked-in consumers or build
 metadata. They point at the published archives or GHCR image, but this
 repository does not claim that a separate catalog has received a publication
 unless the corresponding workflow explicitly performs that upload. The Unraid
-Community Apps template at the repository root (`slskr.xml`) is submitted to
-the external Community Apps catalog at `ca.unraid.net/submit`; catalog review
+Community Apps requires the template under `templates/` and the submitter
+profile at the repository root. Submit the repository at `ca.unraid.net/submit`
+and use the portal's Validate and Scan checks after XML changes. Catalog review
 and listing are external and are not performed by a slskR workflow. The
 template tracks the floating `latest` GHCR tag so catalog installs always pull
 the newest published release; the release metadata refresh does not commit
@@ -121,9 +122,9 @@ packaging/scripts/update-release-metadata.sh <release-tag> <asset-dir>
 That script recalculates package metadata from the actual release assets and
 updates AUR, Winget, Homebrew, RPM, Debian, Chocolatey, Snap, Flatpak, Helm,
 TrueNAS, Synology, and Nix release metadata before downstream publishing or
-manual packaging runs. The Unraid Community Apps template at the repository
-root intentionally tracks the floating `latest` tag instead of a pinned
-release, so it never needs a post-release metadata commit.
+manual packaging runs. The Unraid Community Apps template at
+`templates/slskr.xml` intentionally tracks the floating `latest` tag instead
+of a pinned release, so it never needs a post-release metadata commit.
 
 The binary release matrix currently covers Linux GNU and musl on x86_64 and
 aarch64, macOS on Intel and Apple Silicon, and Windows x64. Windows ARM64 is

@@ -370,8 +370,10 @@ esac
         with tempfile.TemporaryDirectory(prefix='slskr-runtime-metadata-') as tmp:
             root = Path(tmp)
             shutil.copytree(ROOT / 'packaging', root / 'packaging', ignore=shutil.ignore_patterns('build', 'target', 'node_modules'))
-            for name in ('flake.nix', 'slskr.xml'):
-                shutil.copy2(ROOT / name, root / name)
+            for name in ('flake.nix', 'templates/slskr.xml'):
+                destination = root / name
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(ROOT / name, destination)
             assets = root / 'assets'
             assets.mkdir()
             for version, required in (('0.2.83', True), ('0.2.84', False),
@@ -395,9 +397,11 @@ esac
                 root = Path(tmp)
                 shutil.copytree(ROOT / 'packaging', root / 'packaging',
                                 ignore=shutil.ignore_patterns('build', 'target', 'node_modules'))
-                for name in ('flake.nix', 'slskr.xml'):
-                    shutil.copy2(ROOT / name, root / name)
-                unraid_template = (root / 'slskr.xml').read_bytes()
+                for name in ('flake.nix', 'templates/slskr.xml'):
+                    destination = root / name
+                    destination.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(ROOT / name, destination)
+                unraid_template = (root / 'templates/slskr.xml').read_bytes()
                 assets = root / 'assets'
                 assets.mkdir()
                 hashes = {}
@@ -408,7 +412,7 @@ esac
                     hashes[target] = hashlib.sha256(content).hexdigest()
                 subprocess.run(['bash', 'packaging/scripts/update-release-metadata.sh', tag, str(assets)],
                                cwd=root, check=True, capture_output=True)
-                self.assertEqual((root / 'slskr.xml').read_bytes(), unraid_template)
+                self.assertEqual((root / 'templates/slskr.xml').read_bytes(), unraid_template)
                 nix = (root / 'flake.nix').read_text()
                 for system, target in (
                     ('x86_64-linux', 'x86_64-unknown-linux-musl'),

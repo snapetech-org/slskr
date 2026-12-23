@@ -81,7 +81,7 @@ if ! rg -q -F 'tag: \"${release_version}\"' packaging/scripts/update-release-met
   status=1
 fi
 
-if ! rg -q -F '<Repository>ghcr.io/snapetech/slskr:latest</Repository>' slskr.xml ||
+if ! rg -q -F '<Repository>ghcr.io/snapetech/slskr:latest</Repository>' templates/slskr.xml ||
    rg -q -F '<Repository>' packaging/scripts/update-release-metadata.sh; then
   printf 'package artifact matrix check failed: Unraid must retain its floating latest image during metadata refresh\n'
   status=1
@@ -109,7 +109,7 @@ for expected in \
   if ! rg -n -F -- "$expected" \
     packaging/debian packaging/rpm packaging/snap packaging/flatpak \
     .github/workflows/release-publish.yml packaging/helm packaging/truenas-scale \
-    slskr.xml k8s >/dev/null; then
+    templates/slskr.xml k8s >/dev/null; then
     printf 'package artifact matrix check failed: downstream architecture/runtime token missing: %s\n' "$expected"
     status=1
   fi
