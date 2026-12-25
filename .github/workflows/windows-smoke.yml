@@ -56,7 +56,7 @@ jobs:
           components: clippy,rustfmt
           targets: wasm32-unknown-unknown
 
-      - uses: Swatinem/rust-cache@eedcf2fb1c22f010a0eb66b92f378c110977f266 # Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@770a4141d216c808f6a0edd5ce7e70f2a7731e2f # Swatinem/rust-cache@v2
 
       - name: Prefer rustup toolchain binaries
         shell: bash
