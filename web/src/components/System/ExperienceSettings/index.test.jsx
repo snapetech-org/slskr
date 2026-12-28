@@ -124,7 +124,7 @@ describe('ExperienceSettings', () => {
         {
           text: nativeName,
           lang: option.value,
-          dir: option.value === 'ar' ? 'rtl' : 'ltr',
+          dir: ['ar', 'fa', 'he'].includes(option.value) ? 'rtl' : 'ltr',
         },
         ...(englishName ? [{ text: englishName, lang: 'en', dir: 'ltr' }] : []),
       ]);
@@ -156,7 +156,7 @@ describe('ExperienceSettings', () => {
         {
           text: nativeName,
           lang: nativeLocale,
-          dir: nativeLocale === 'ar' ? 'rtl' : 'ltr',
+          dir: ['ar', 'fa', 'he'].includes(nativeLocale) ? 'rtl' : 'ltr',
         },
         ...(englishName ? [{ text: englishName, lang: 'en', dir: 'ltr' }] : []),
       ]);

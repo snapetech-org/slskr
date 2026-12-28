@@ -56,7 +56,7 @@ configuration that applies.
 | API and automation | Versioned routes, auth, events, webhooks, batch, metrics, typed clients. | [API guide](./docs/features/api-and-automation.md) |
 | Data and operations | SQLite persistence, database maintenance, logs, metrics, telemetry. | [Operations guide](./docs/features/data-and-operations.md) |
 | Security and access | Bind defaults, tokens, CSRF, rate limits, webhook policy, reverse proxies. | [Security guide](./docs/features/security-and-access.md) |
-| Localization | Twelve UI locales, English fallback, locale-aware formatting. | [Localization guide](./docs/features/localization.md) |
+| Localization | 34 UI languages, English fallback, locale-aware formatting. | [Localization guide](./docs/features/localization.md) |
 | Performance | Measured CPU and memory evidence, methods, and limits. | [Performance analysis](./docs/performance-analysis.md) |
 
 Also included:
@@ -84,7 +84,7 @@ Also included:
   health checks.
 - Loopback-first defaults, CSRF checks, rate limits, SSRF-resistant webhook
   targets, and OS keyring, systemd, file, memory, or env credential stores.
-- Twelve interface locales with English fallback and locale-aware date, number,
+- 34 interface languages with English fallback and locale-aware date, number,
   and byte formatting.
 
 ## Get started

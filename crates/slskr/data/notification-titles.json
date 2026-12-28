@@ -50,5 +50,89 @@
   "id": {
     "privateMessage": "Pesan pribadi dari {username}",
     "roomMention": "{username} menyebut Anda di {room}"
+  },
+  "it": {
+    "privateMessage": "Messaggio privato da {username}",
+    "roomMention": "Menzione da {username} nella stanza {room}"
+  },
+  "nl": {
+    "privateMessage": "Privébericht van {username}",
+    "roomMention": "Vermelding door {username} in {room}"
+  },
+  "pl": {
+    "privateMessage": "Wiadomość prywatna od użytkownika {username}",
+    "roomMention": "Wzmianka od {username} w pokoju {room}"
+  },
+  "pt-PT": {
+    "privateMessage": "Mensagem privada de {username}",
+    "roomMention": "Menção de {username} na sala {room}"
+  },
+  "ru": {
+    "privateMessage": "Личное сообщение от {username}",
+    "roomMention": "Упоминание от {username} в комнате {room}"
+  },
+  "uk": {
+    "privateMessage": "Приватне повідомлення від {username}",
+    "roomMention": "Згадка від {username} у кімнаті {room}"
+  },
+  "tr": {
+    "privateMessage": "{username} kullanıcısından özel mesaj",
+    "roomMention": "{username}, {room} odasında sizden bahsetti"
+  },
+  "cs": {
+    "privateMessage": "Soukromá zpráva od uživatele {username}",
+    "roomMention": "Zmínka od uživatele {username} v místnosti {room}"
+  },
+  "hu": {
+    "privateMessage": "Privát üzenet – feladó: {username}",
+    "roomMention": "{username} megemlített itt: {room}"
+  },
+  "sv": {
+    "privateMessage": "Privat meddelande från {username}",
+    "roomMention": "{username} nämnde dig i {room}"
+  },
+  "da": {
+    "privateMessage": "Privat besked fra {username}",
+    "roomMention": "{username} nævnte dig i {room}"
+  },
+  "nb": {
+    "privateMessage": "Privat melding fra {username}",
+    "roomMention": "Omtale fra {username} i {room}"
+  },
+  "bg": {
+    "privateMessage": "Лично съобщение от {username}",
+    "roomMention": "{username} ви спомена в стая {room}"
+  },
+  "fa": {
+    "privateMessage": "پیام خصوصی از {username}",
+    "roomMention": "{username} در اتاق {room} از شما نام برد"
+  },
+  "he": {
+    "privateMessage": "הודעה פרטית מאת {username}",
+    "roomMention": "אזכור מאת {username} בחדר {room}"
+  },
+  "th": {
+    "privateMessage": "ข้อความส่วนตัวจาก {username}",
+    "roomMention": "{username} กล่าวถึงคุณในห้อง {room}"
+  },
+  "ms": {
+    "privateMessage": "Mesej peribadi daripada {username}",
+    "roomMention": "Sebutan oleh {username} dalam bilik {room}"
+  },
+  "bn": {
+    "privateMessage": "{username}-এর কাছ থেকে ব্যক্তিগত বার্তা",
+    "roomMention": "{room} রুমে {username} আপনাকে উল্লেখ করেছেন"
+  },
+  "az": {
+    "privateMessage": "{username} sizə şəxsi mesaj göndərdi",
+    "roomMention": "{username} sizi {room} otağında qeyd etdi"
+  },
+  "kk": {
+    "privateMessage": "Жеке хабар · {username}",
+    "roomMention": "{username} сізді {room} бөлмесінде атап өтті"
+  },
+  "uz": {
+    "privateMessage": "{username} dan shaxsiy xabar",
+    "roomMention": "{username} sizni {room} xonasida tilga oldi"
   }
 }

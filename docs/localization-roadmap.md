@@ -1,5 +1,9 @@
 # UI localization roadmap
 
+## December 2026: 34 languages
+
+The interface now offers English and 33 other languages. The 21 added here (it, nl, pl, pt-PT, ru, uk, tr, cs, hu, sv, da, nb, bg, fa, he, th, ms, bn, az, kk, uz) are machine-drafted and not yet reviewed by native speakers. Persian and Hebrew render right-to-left like Arabic. Counts and review notes below this section describe the earlier twelve catalogs.
+
 ## Existing support and verified gap
 
 The shipped browser UI is the React application under `web/`. Its reachable branch and available pull-request histories contain no human-language UI catalogs or localization framework. The historical MilkDrop shader translator converts shader code for the WebGL renderer; it is unrelated to interface translation.

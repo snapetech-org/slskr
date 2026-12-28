@@ -1,4 +1,4 @@
-import { interfaceText, interfaceTextProps, getInterfaceLanguageIndex, useInterfaceLanguage } from "../../lib/interfaceLocale";
+import { interfaceText, interfaceTextProps, getInterfaceLanguageIndex, useInterfaceLanguage, interfaceLanguageDirection } from "../../lib/interfaceLocale";
 import { isStateCancellable, isStateRetryable } from '../../lib/transfers';
 import { Div, Nbsp } from '../Shared';
 import ShrinkableDropdownButton from '../Shared/ShrinkableDropdownButton';
@@ -91,7 +91,7 @@ const TransfersHeader = ({
       .catch(() => null);
   }, [language]);
   const localizedText = (source, text = t(source), localizedLanguage = languageFor(source)) => (
-    <span lang={localizedLanguage} dir={localizedLanguage === 'ar' ? 'rtl' : 'ltr'}>{text}</span>
+    <span lang={localizedLanguage} dir={interfaceLanguageDirection(localizedLanguage)}>{text}</span>
   );
   const localizedTransferLabel = (source) => {
     const languageIndex = getInterfaceLanguageIndex(language);
@@ -109,7 +109,7 @@ const TransfersHeader = ({
     const label = localizedTransferLabel(source);
     return {
       ariaLabel: label.text,
-      ariaLabelDir: label.language === 'ar' ? 'rtl' : 'ltr',
+      ariaLabelDir: interfaceLanguageDirection(label.language),
       ariaLabelLang: label.language,
     };
   };

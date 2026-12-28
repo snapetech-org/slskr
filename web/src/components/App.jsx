@@ -1,5 +1,5 @@
 import LocalizedText from "./Shared/LocalizedText";
-import { interfaceText, interfaceTextProps, useInterfaceLanguage } from "../lib/interfaceLocale";
+import { interfaceText, interfaceTextProps, useInterfaceLanguage, interfaceLanguageDirection } from "../lib/interfaceLocale";
 import 'react-toastify/dist/ReactToastify.css';
 import './App.css';
 import * as collectionsAPI from '../lib/collections';
@@ -1042,7 +1042,7 @@ class App extends Component {
           pauseOnFocusLoss
           pauseOnHover
           position="bottom-center"
-          rtl={this.props.interfaceLanguage === 'ar'}
+          rtl={interfaceLanguageDirection(this.props.interfaceLanguage) === 'rtl'}
         />
         <Footer runtimeProfile={runtimeProfile} />
       </>

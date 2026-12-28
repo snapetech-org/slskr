@@ -99,6 +99,8 @@ impl IntegrationSettings {
 
 pub const SUPPORTED_NOTIFICATION_LANGUAGES: &[&str] = &[
     "en", "es", "zh-Hans", "hi", "de", "ja", "fr", "pt-BR", "ar", "ko", "zh-Hant", "vi", "id",
+    "it", "nl", "pl", "pt-PT", "ru", "uk", "tr", "cs", "hu", "sv", "da", "nb",
+    "bg", "fa", "he", "th", "ms", "bn", "az", "kk", "uz",
 ];
 
 fn notification_language<E: ConfigEnv>(file: Option<String>, env: &E) -> Result<String, String> {

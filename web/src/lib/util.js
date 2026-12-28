@@ -2,7 +2,7 @@ import { useSyncExternalStore } from 'react';
 
 export const EXPERIENCE_PREFERENCES_STORAGE_KEY = 'slskr:experience-preferences:v1';
 
-const supportedRegionalFormats = '|system|es|zh-CN|hi-IN|de|ja|fr|pt-BR|ar|ko|zh-TW|vi|id|';
+const supportedRegionalFormats = '|system|es|zh-CN|hi-IN|de|ja|fr|pt-BR|ar|ko|zh-TW|vi|id|it|nl|pl|pt-PT|ru|uk|tr|cs|hu|sv|da|nb|bg|fa|he|th|ms|bn|az|kk|uz|';
 const listeners = new Set();
 
 const readRegionalFormat = () => {

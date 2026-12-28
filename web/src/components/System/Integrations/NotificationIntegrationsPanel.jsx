@@ -4,6 +4,7 @@ import {
   interfaceText,
   interfaceTextProps,
   useInterfaceLanguage,
+  interfaceLanguageDirection,
 } from "../../../lib/interfaceLocale";
 import { toDisplayErrorOutput } from '../../../lib/errors';
 import * as optionsApi from '../../../lib/options';
@@ -31,7 +32,7 @@ import {
 
 const notificationLanguageOptions = INTERFACE_LANGUAGE_OPTIONS.map((option) => {
   const [nativeName, englishName] = option.text.split(' — ');
-  const direction = option.value === 'ar' ? 'rtl' : 'ltr';
+  const direction = interfaceLanguageDirection(option.value);
 
   return {
     ...option,

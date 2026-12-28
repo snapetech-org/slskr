@@ -1,7 +1,7 @@
 # Localization
 
 The shipped Web UI includes a browser-local interface-language selector for
-twelve locales, with English fallback and locale-aware formatting.
+34 languages, with English fallback and locale-aware formatting.
 
 ## Supported locales
 

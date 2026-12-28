@@ -1,5 +1,5 @@
 import LocalizedText from "../../Shared/LocalizedText";
-import { interfaceText, interfaceTextProps, INTERFACE_LANGUAGE_OPTIONS, resetInterfaceLanguage, useInterfaceLanguage } from "../../../lib/interfaceLocale";
+import { interfaceText, interfaceTextProps, INTERFACE_LANGUAGE_OPTIONS, resetInterfaceLanguage, useInterfaceLanguage, interfaceLanguageDirection } from "../../../lib/interfaceLocale";
 import { REGIONAL_FORMAT_OPTIONS } from '../../../lib/regionalFormat';
 
 import {
@@ -31,7 +31,7 @@ import {
 
 const localizedOptionLabel = (option, locale = option.value) => {
   const [nativeName, englishName] = option.text.split(' — ');
-  const direction = locale === 'ar' ? 'rtl' : 'ltr';
+  const direction = interfaceLanguageDirection(locale);
 
   return (
     <>
@@ -279,14 +279,14 @@ const ExperienceSettings = () => {
       >
         <Card fluid>
           <Card.Content>
-            <Card.Header><Icon name="language" /> <span dir={language === 'ar' ? 'rtl' : 'ltr'} lang={language}>{t('Interface language')}</span></Card.Header>
-            <Card.Meta dir={language === 'ar' ? 'rtl' : 'ltr'} lang={language}>{t('Choose the language used for the interface.')} {t('Translations cover navigation, preferences, and transfer labels; other screens use English.')}</Card.Meta>
+            <Card.Header><Icon name="language" /> <span dir={interfaceLanguageDirection(language)} lang={language}>{t('Interface language')}</span></Card.Header>
+            <Card.Meta dir={interfaceLanguageDirection(language)} lang={language}>{t('Choose the language used for the interface.')} {t('Translations cover navigation, preferences, and transfer labels; other screens use English.')}</Card.Meta>
           </Card.Content>
           <Card.Content>
             <Form>
               <Form.Select
                 aria-label={t('Interface language')}
-                dir={language === 'ar' ? 'rtl' : 'ltr'}
+                dir={interfaceLanguageDirection(language)}
                 label={<span lang={language}>{t('Interface language')}</span>}
                 lang={language}
                 onChange={(_, { value }) => setLanguage(value)}
@@ -300,15 +300,15 @@ const ExperienceSettings = () => {
           <Card.Content>
             <Card.Header>
               <Icon name="globe" />
-              <span dir={language === 'ar' ? 'rtl' : 'ltr'} lang={language}>{t('Regional format')}</span>
+              <span dir={interfaceLanguageDirection(language)} lang={language}>{t('Regional format')}</span>
             </Card.Header>
-            <Card.Meta dir={language === 'ar' ? 'rtl' : 'ltr'} lang={language}>{t('Choose how dates, times, and numbers are displayed. This setting is separate from interface language.')}</Card.Meta>
+            <Card.Meta dir={interfaceLanguageDirection(language)} lang={language}>{t('Choose how dates, times, and numbers are displayed. This setting is separate from interface language.')}</Card.Meta>
           </Card.Content>
           <Card.Content>
             <Form>
               <Form.Select
                 aria-label={t('Regional format')}
-                dir={language === 'ar' ? 'rtl' : 'ltr'}
+                dir={interfaceLanguageDirection(language)}
                 label={<span lang={language}>{t('Date, time, and number format')}</span>}
                 lang={language}
                 onChange={(_, { value }) => update('regionalFormat', value)}

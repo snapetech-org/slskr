@@ -1165,7 +1165,7 @@ describe('Integrations', () => {
         text: label.textContent,
       }))).toEqual([
         {
-          dir: option.value === 'ar' ? 'rtl' : 'ltr',
+          dir: ['ar', 'fa', 'he'].includes(option.value) ? 'rtl' : 'ltr',
           lang: option.value,
           text: nativeName,
         },

@@ -11,6 +11,27 @@ import localeUrl8 from './locales/ui-labels.ko.json?url';
 import localeUrl9 from './locales/ui-labels.zh-Hant.json?url';
 import localeUrl10 from './locales/ui-labels.vi.json?url';
 import localeUrl11 from './locales/ui-labels.id.json?url';
+import localeUrl12 from './locales/ui-labels.it.json?url';
+import localeUrl13 from './locales/ui-labels.nl.json?url';
+import localeUrl14 from './locales/ui-labels.pl.json?url';
+import localeUrl15 from './locales/ui-labels.pt-PT.json?url';
+import localeUrl16 from './locales/ui-labels.ru.json?url';
+import localeUrl17 from './locales/ui-labels.uk.json?url';
+import localeUrl18 from './locales/ui-labels.tr.json?url';
+import localeUrl19 from './locales/ui-labels.cs.json?url';
+import localeUrl20 from './locales/ui-labels.hu.json?url';
+import localeUrl21 from './locales/ui-labels.sv.json?url';
+import localeUrl22 from './locales/ui-labels.da.json?url';
+import localeUrl23 from './locales/ui-labels.nb.json?url';
+import localeUrl24 from './locales/ui-labels.bg.json?url';
+import localeUrl25 from './locales/ui-labels.fa.json?url';
+import localeUrl26 from './locales/ui-labels.he.json?url';
+import localeUrl27 from './locales/ui-labels.th.json?url';
+import localeUrl28 from './locales/ui-labels.ms.json?url';
+import localeUrl29 from './locales/ui-labels.bn.json?url';
+import localeUrl30 from './locales/ui-labels.az.json?url';
+import localeUrl31 from './locales/ui-labels.kk.json?url';
+import localeUrl32 from './locales/ui-labels.uz.json?url';
 import { urlBase } from '../config';
 
 export const INTERFACE_LANGUAGE_OPTIONS = [
@@ -27,7 +48,34 @@ export const INTERFACE_LANGUAGE_OPTIONS = [
   { key: 'zh-Hant', text: '繁體中文 — Traditional Chinese', value: 'zh-Hant' },
   { key: 'vi', text: 'Tiếng Việt — Vietnamese', value: 'vi' },
   { key: 'id', text: 'Bahasa Indonesia — Indonesian', value: 'id' },
+  { key: 'it', text: 'Italiano — Italian', value: 'it' },
+  { key: 'nl', text: 'Nederlands — Dutch', value: 'nl' },
+  { key: 'pl', text: 'Polski — Polish', value: 'pl' },
+  { key: 'pt-PT', text: 'Português (Portugal) — European Portuguese', value: 'pt-PT' },
+  { key: 'ru', text: 'Русский — Russian', value: 'ru' },
+  { key: 'uk', text: 'Українська — Ukrainian', value: 'uk' },
+  { key: 'tr', text: 'Türkçe — Turkish', value: 'tr' },
+  { key: 'cs', text: 'Čeština — Czech', value: 'cs' },
+  { key: 'hu', text: 'Magyar — Hungarian', value: 'hu' },
+  { key: 'sv', text: 'Svenska — Swedish', value: 'sv' },
+  { key: 'da', text: 'Dansk — Danish', value: 'da' },
+  { key: 'nb', text: 'Norsk bokmål — Norwegian Bokmål', value: 'nb' },
+  { key: 'bg', text: 'Български — Bulgarian', value: 'bg' },
+  { key: 'fa', text: 'فارسی — Persian', value: 'fa' },
+  { key: 'he', text: 'עברית — Hebrew', value: 'he' },
+  { key: 'th', text: 'ไทย — Thai', value: 'th' },
+  { key: 'ms', text: 'Bahasa Melayu — Malay', value: 'ms' },
+  { key: 'bn', text: 'বাংলা — Bengali', value: 'bn' },
+  { key: 'az', text: 'Azərbaycanca — Azerbaijani', value: 'az' },
+  { key: 'kk', text: 'Қазақша — Kazakh', value: 'kk' },
+  { key: 'uz', text: 'Oʻzbekcha — Uzbek', value: 'uz' },
 ];
+
+const RTL_LANGUAGES = new Set(['ar', 'fa', 'he']);
+
+/** Writing direction for an interface or regional-format locale. */
+export const interfaceLanguageDirection = (language) =>
+  RTL_LANGUAGES.has(String(language).split('-')[0]) ? 'rtl' : 'ltr';
 
 const STORAGE_KEY = 'slskr.interface-language';
 const supportedLanguages = new Set(INTERFACE_LANGUAGE_OPTIONS.map((option) => option.value));
@@ -44,6 +92,27 @@ const localeAssetUrls = {
   'zh-Hant': localeUrl9,
   vi: localeUrl10,
   id: localeUrl11,
+  it: localeUrl12,
+  nl: localeUrl13,
+  pl: localeUrl14,
+  'pt-PT': localeUrl15,
+  ru: localeUrl16,
+  uk: localeUrl17,
+  tr: localeUrl18,
+  cs: localeUrl19,
+  hu: localeUrl20,
+  sv: localeUrl21,
+  da: localeUrl22,
+  nb: localeUrl23,
+  bg: localeUrl24,
+  fa: localeUrl25,
+  he: localeUrl26,
+  th: localeUrl27,
+  ms: localeUrl28,
+  bn: localeUrl29,
+  az: localeUrl30,
+  kk: localeUrl31,
+  uz: localeUrl32,
 };
 const listeners = new Set();
 const localeCatalogs = new Map();
@@ -81,7 +150,7 @@ const formatInterfaceText = (source, parameters = {}) =>
 export const interfaceText = (source, parameters = {}) =>
   formatInterfaceText(source, parameters);
 
-const arabicPluralCategory = (count) => new Intl.PluralRules('ar').select(Number(count));
+const pluralCategory = (count, language) => new Intl.PluralRules(language).select(Number(count));
 
 export const interfacePluralSource = (singularSource, pluralSource, count) => {
   return interfacePluralSourceForLanguage(singularSource, pluralSource, count, activeLanguage);
@@ -89,7 +158,7 @@ export const interfacePluralSource = (singularSource, pluralSource, count) => {
 
 const interfacePluralSourceForLanguage = (singularSource, pluralSource, count, language) => {
   const localizedPlural = translationFor(pluralSource, language);
-  if (language === 'ar' && localizedPlural && typeof localizedPlural === 'object') {
+  if (localizedPlural && typeof localizedPlural === 'object') {
     return pluralSource;
   }
   return Number(count) === 1 ? singularSource : pluralSource;
@@ -101,8 +170,8 @@ export const interfaceTextPlural = (singularSource, pluralSource, count, paramet
 
 const interfaceTextPluralForLanguage = (singularSource, pluralSource, count, parameters, language) => {
   const localizedPlural = translationFor(pluralSource, language);
-  if (language === 'ar' && localizedPlural && typeof localizedPlural === 'object') {
-    const category = arabicPluralCategory(count);
+  if (localizedPlural && typeof localizedPlural === 'object') {
+    const category = pluralCategory(count, language);
     const translated = localizedPlural[category] || localizedPlural.other || pluralSource;
     return replaceInterfaceValues(translated, { count, ...parameters });
   }
@@ -117,7 +186,7 @@ export const interfaceTextAttributes = (source, parameters = {}) => {
   const text = formatInterfaceText(source, parameters);
   const unresolved = typeof text === 'string' && /\{[a-zA-Z][a-zA-Z0-9_]*\}/.test(text);
   const props = {
-    dir: hasTranslation && activeLanguage === 'ar' ? 'rtl' : 'ltr',
+    dir: hasTranslation ? interfaceLanguageDirection(activeLanguage) : 'ltr',
     lang: hasTranslation ? activeLanguage : 'en',
   };
   if (!unresolved) {
@@ -152,7 +221,9 @@ const browserLanguage = () => {
       const region = script ? subtags[2] : subtags[1];
       return /^(?:tw|hk|mo)$/.test(region || '') ? 'zh-Hant' : 'zh-Hans';
     }
-    if (base === 'pt') return 'pt-BR';
+    if (base === 'pt') return /^pt[-_]pt\b/.test(normalized) ? 'pt-PT' : 'pt-BR';
+    if (base === 'no' || base === 'nn') return 'nb';
+    if (base === 'iw') return 'he';
     if (supportedLanguages.has(base)) return base;
   }
   return 'en';
@@ -297,6 +368,6 @@ export const useInterfaceLanguage = () => {
     },
     [language, revision],
   );
-  const directionFor = useCallback((source) => languageFor(source) === 'ar' ? 'rtl' : 'ltr', [languageFor]);
+  const directionFor = useCallback((source) => interfaceLanguageDirection(languageFor(source)), [languageFor]);
   return { language, setLanguage: setInterfaceLanguage, t, tp, pluralSource, languageFor, directionFor };
 };

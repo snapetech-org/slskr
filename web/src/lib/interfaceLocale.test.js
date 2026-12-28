@@ -10,6 +10,27 @@ import LOCALE_8 from './locales/ui-labels.ko.json';
 import LOCALE_9 from './locales/ui-labels.zh-Hant.json';
 import LOCALE_10 from './locales/ui-labels.vi.json';
 import LOCALE_11 from './locales/ui-labels.id.json';
+import LOCALE_12 from './locales/ui-labels.it.json';
+import LOCALE_13 from './locales/ui-labels.nl.json';
+import LOCALE_14 from './locales/ui-labels.pl.json';
+import LOCALE_15 from './locales/ui-labels.pt-PT.json';
+import LOCALE_16 from './locales/ui-labels.ru.json';
+import LOCALE_17 from './locales/ui-labels.uk.json';
+import LOCALE_18 from './locales/ui-labels.tr.json';
+import LOCALE_19 from './locales/ui-labels.cs.json';
+import LOCALE_20 from './locales/ui-labels.hu.json';
+import LOCALE_21 from './locales/ui-labels.sv.json';
+import LOCALE_22 from './locales/ui-labels.da.json';
+import LOCALE_23 from './locales/ui-labels.nb.json';
+import LOCALE_24 from './locales/ui-labels.bg.json';
+import LOCALE_25 from './locales/ui-labels.fa.json';
+import LOCALE_26 from './locales/ui-labels.he.json';
+import LOCALE_27 from './locales/ui-labels.th.json';
+import LOCALE_28 from './locales/ui-labels.ms.json';
+import LOCALE_29 from './locales/ui-labels.bn.json';
+import LOCALE_30 from './locales/ui-labels.az.json';
+import LOCALE_31 from './locales/ui-labels.kk.json';
+import LOCALE_32 from './locales/ui-labels.uz.json';
 import { beforeEach, vi } from 'vitest';
 import TRANSFER_BULK_ACTION_LABELS from './transfer-bulk-action-labels.json';
 import {
@@ -39,6 +60,27 @@ const localeCatalogs = {
   'zh-Hant': LOCALE_9,
   'vi': LOCALE_10,
   'id': LOCALE_11,
+  'it': LOCALE_12,
+  'nl': LOCALE_13,
+  'pl': LOCALE_14,
+  'pt-PT': LOCALE_15,
+  'ru': LOCALE_16,
+  'uk': LOCALE_17,
+  'tr': LOCALE_18,
+  'cs': LOCALE_19,
+  'hu': LOCALE_20,
+  'sv': LOCALE_21,
+  'da': LOCALE_22,
+  'nb': LOCALE_23,
+  'bg': LOCALE_24,
+  'fa': LOCALE_25,
+  'he': LOCALE_26,
+  'th': LOCALE_27,
+  'ms': LOCALE_28,
+  'bn': LOCALE_29,
+  'az': LOCALE_30,
+  'kk': LOCALE_31,
+  'uz': LOCALE_32,
 };
 const UI_LABELS = Object.fromEntries(Object.keys(LOCALE_0).map((source) => [
   source, Object.values(localeCatalogs).map((locale) => locale[source]),
@@ -481,6 +523,27 @@ describe('interface language', () => {
       'zh-Hant',
       'vi',
       'id',
+      'it',
+      'nl',
+      'pl',
+      'pt-PT',
+      'ru',
+      'uk',
+      'tr',
+      'cs',
+      'hu',
+      'sv',
+      'da',
+      'nb',
+      'bg',
+      'fa',
+      'he',
+      'th',
+      'ms',
+      'bn',
+      'az',
+      'kk',
+      'uz',
     ]);
 
     for (const [source, translations] of Object.entries(UI_LABELS)) {
@@ -515,7 +578,7 @@ describe('interface language', () => {
       'Room Mention by {username} in {room}',
     ];
 
-    expect(Object.keys(localeCatalogs)).toHaveLength(12);
+    expect(Object.keys(localeCatalogs)).toHaveLength(INTERFACE_LANGUAGE_OPTIONS.length - 1);
     for (const catalog of Object.values(localeCatalogs)) {
       expect(catalog['Notification title language']).not.toBe(
         'Notification title language',
@@ -635,7 +698,7 @@ describe('interface language', () => {
         expect(result.current.t(source)).toBe(translatedText || source);
         expect(result.current.languageFor(source)).toBe(localizedLanguage);
         expect(result.current.directionFor(source)).toBe(
-          localizedLanguage === 'ar' ? 'rtl' : 'ltr',
+          ['ar', 'fa', 'he'].includes(localizedLanguage) ? 'rtl' : 'ltr',
         );
       }
       expect(document.documentElement.lang).toBe('en');
