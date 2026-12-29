@@ -1,0 +1,890 @@
+{
+ "audited": "2026-12-28",
+ "review": [
+  {
+   "i": 29,
+   "locale": "ar",
+   "severity": "high",
+   "type": "wrong-meaning",
+   "note": "Adds “user,” which is absent from the English label.",
+   "suggestion": "تعذر استرداد المعلومات عن",
+   "catalog": "ui-labels",
+   "key": "Failed to retrieve information for",
+   "english": "Failed to retrieve information for",
+   "current": "تعذر استرداد المعلومات الخاصة بالمستخدم"
+  },
+  {
+   "i": 13,
+   "locale": "ar",
+   "severity": "high",
+   "type": "wrong-meaning",
+   "note": "The Arabic word order makes this setting label incoherent.",
+   "suggestion": "إعداد الفاصل الزمني لمزامنة Lidarr بالثواني",
+   "catalog": "ui-labels",
+   "key": "Lidarr sync interval seconds setting",
+   "english": "Lidarr sync interval seconds setting",
+   "current": "Lidarr إعداد ثانية الفاصل الزمني للمزامنة"
+  },
+  {
+   "i": 13,
+   "locale": "fr",
+   "severity": "high",
+   "type": "wrong-meaning",
+   "note": "“Semences” means seeds in the biological sense, not seeding scope.",
+   "suggestion": "Portée du partage",
+   "catalog": "ui-labels",
+   "key": "Seed Scope",
+   "english": "Seed Scope",
+   "current": "Portée des semences"
+  },
+  {
+   "i": 20,
+   "locale": "fr",
+   "severity": "high",
+   "type": "wrong-meaning",
+   "note": "“Chèques” means checks as financial instruments, not verification checks.",
+   "suggestion": "Afficher les vérifications {group}. Le libellé indique échec/avertissement/réussite.",
+   "catalog": "ui-labels",
+   "key": "Show {group} checks. Label is fail/warn/pass.",
+   "english": "Show {group} checks. Label is fail/warn/pass.",
+   "current": "Afficher les chèques {group}. L’étiquette est échec/avertissement/réussite."
+  },
+  {
+   "i": 23,
+   "locale": "he",
+   "severity": "high",
+   "type": "wrong-meaning",
+   "note": "“קבוצה” means group; it changes the technical term Pod to a generic group.",
+   "suggestion": "מזהה Pod",
+   "catalog": "ui-labels",
+   "key": "Pod ID",
+   "english": "Pod ID",
+   "current": "מזהה קבוצה"
+  },
+  {
+   "i": 14,
+   "locale": "hi",
+   "severity": "high",
+   "type": "grammar",
+   "note": "The clause order is broken and obscures what is being inspected.",
+   "suggestion": "स्कैन के दौरान साझा की गई ऑडियो फ़ाइलों की बिटरेट, अवधि और नमूना मेटाडेटा की जाँच करें। धीमे या दूरस्थ संग्रहण पर इसे अक्षम करें।",
+   "catalog": "ui-labels",
+   "key": "Probe shared audio files for bitrate, duration, and sample metadata during share scans. Disable on slow or remote storage.",
+   "english": "Probe shared audio files for bitrate, duration, and sample metadata during share scans. Disable on slow or remote storage.",
+   "current": "शेयर स्कैन के दौरान बिटरेट, अवधि और नमूना मेटाडेटा के लिए जांच साझा की गई ऑडियो फ़ाइलें। धीमे या दूरस्थ संग्रहण पर अक्षम करें."
+  },
+  {
+   "i": 32,
+   "locale": "hu",
+   "severity": "high",
+   "type": "wrong-meaning",
+   "note": "The translation adds “music” and omits the product name “Discovery Graph.”",
+   "suggestion": "Discovery Graph atlasza",
+   "catalog": "ui-labels",
+   "key": "Discovery Graph Atlas",
+   "english": "Discovery Graph Atlas",
+   "current": "Zenei kapcsolatok atlasza"
+  },
+  {
+   "i": 4,
+   "locale": "ja",
+   "severity": "high",
+   "type": "wrong-meaning",
+   "note": "「記録」 means records; “recs” here means recommendations.",
+   "suggestion": "おすすめ",
+   "catalog": "ui-labels",
+   "key": "My Recs",
+   "english": "My Recs",
+   "current": "私の記録"
+  },
+  {
+   "i": 27,
+   "locale": "ko",
+   "severity": "high",
+   "type": "wrong-meaning",
+   "note": "“장애인” means “disabled person,” not a disabled UI state.",
+   "suggestion": "표시되지만 비활성화됨",
+   "catalog": "ui-labels",
+   "key": "Visible Disabled",
+   "english": "Visible Disabled",
+   "current": "눈에 보이는 장애인"
+  },
+  {
+   "i": 18,
+   "locale": "ru",
+   "severity": "high",
+   "type": "wrong-meaning",
+   "note": "This describes storing downloaded files, while the English label sets a minimum for complete files.",
+   "suggestion": "Минимум завершённых файлов",
+   "catalog": "ui-labels",
+   "key": "Complete Files min",
+   "english": "Complete Files min",
+   "current": "Хранение скачанных файлов, мин"
+  },
+  {
+   "i": 27,
+   "locale": "zh-Hant",
+   "severity": "high",
+   "type": "wrong-meaning",
+   "note": "Adds Tor bridge settings; “Bridge Lines” does not specify Tor.",
+   "suggestion": "橋接線",
+   "catalog": "ui-labels",
+   "key": "Bridge Lines",
+   "english": "Bridge Lines",
+   "current": "Tor 網橋設定行"
+  },
+  {
+   "i": 38,
+   "locale": "zh-Hant",
+   "severity": "high",
+   "type": "wrong-meaning",
+   "note": "Omits that folders stay hidden only for this Wishlist item.",
+   "suggestion": "這些對等端資料夾只會針對此願望清單項目保持隱藏。還原其中一個資料夾，即可讓它在未來的搜尋和自動下載決策中重新納入。",
+   "catalog": "ui-labels",
+   "key": "These peer folders stay hidden only for this Wishlist item. Restore one to allow it in future searches and auto-download decisions.",
+   "english": "These peer folders stay hidden only for this Wishlist item. Restore one to allow it in future searches and auto-download decisions.",
+   "current": "這些對等端資料夾只會在此項目中隱藏。還原後，未來搜尋和自動下載決策會重新納入。"
+  },
+  {
+   "i": 26,
+   "locale": "ar",
+   "severity": "medium",
+   "type": "wrong-meaning",
+   "note": "The translation adds listening history and omits the explicit limit of five tracks.",
+   "suggestion": "أضف ما يصل إلى خمسة مسارات استماع إلى قائمة الرغبات كطلبات اقتناء يدوية مفعّلة. يظل التنزيل التلقائي متوقفًا.",
+   "catalog": "ui-labels",
+   "key": "Add up to five listening seeds to Wishlist as enabled manual-acquisition requests. Auto-download stays off.",
+   "english": "Add up to five listening seeds to Wishlist as enabled manual-acquisition requests. Auto-download stays off.",
+   "current": "أضف إلى قائمة الرغبات ما يصل إلى خمس مسارات مرجعية من سجل الاستماع كطلبات اقتناء يدوية مفعّلة. يظل التنزيل التلقائي متوقفًا."
+  },
+  {
+   "i": 27,
+   "locale": "ar",
+   "severity": "medium",
+   "type": "wrong-meaning",
+   "note": "This reads as “map for”; it does not express the target of a mapping.",
+   "suggestion": "تعيين إلى",
+   "catalog": "ui-labels",
+   "key": "Map to",
+   "english": "Map to",
+   "current": "خريطة ل"
+  },
+  {
+   "i": 21,
+   "locale": "ar",
+   "severity": "medium",
+   "type": "wrong-meaning",
+   "note": "“طريق” means a road here; the UI term is route.",
+   "suggestion": "لم يتم تسجيل أي محاولات توجيه.",
+   "catalog": "ui-labels",
+   "key": "No route attempts recorded.",
+   "english": "No route attempts recorded.",
+   "current": "لم يتم تسجيل أي محاولات طريق."
+  },
+  {
+   "i": 29,
+   "locale": "az",
+   "severity": "medium",
+   "type": "wrong-meaning",
+   "note": "The dash changes the unfinished label into a sentence fragment with different punctuation.",
+   "suggestion": "Məlumatı əldə etmək mümkün olmadı:",
+   "catalog": "ui-labels",
+   "key": "Failed to retrieve information for",
+   "english": "Failed to retrieve information for",
+   "current": "Məlumatı əldə etmək mümkün olmadı —"
+  },
+  {
+   "i": 26,
+   "locale": "bn",
+   "severity": "medium",
+   "type": "wrong-meaning",
+   "note": "“সিড” means seeds or CDs here, not listening seed tracks.",
+   "suggestion": "শোনার জন্য সর্বোচ্চ পাঁচটি প্রাথমিক ট্র্যাক ইচ্ছাতালিকায় হাতে সংগ্রহের সক্রিয় অনুরোধ হিসেবে যোগ করুন। স্বয়ংক্রিয় ডাউনলোড বন্ধ থাকবে।",
+   "catalog": "ui-labels",
+   "key": "Add up to five listening seeds to Wishlist as enabled manual-acquisition requests. Auto-download stays off.",
+   "english": "Add up to five listening seeds to Wishlist as enabled manual-acquisition requests. Auto-download stays off.",
+   "current": "শোনার জন্য সর্বোচ্চ পাঁচটি সিড হাতে সংগ্রহের সক্রিয় অনুরোধ হিসেবে ইচ্ছাতালিকায় যোগ করুন। স্বয়ংক্রিয় ডাউনলোড বন্ধ থাকবে।"
+  },
+  {
+   "i": 29,
+   "locale": "bn",
+   "severity": "medium",
+   "type": "wrong-meaning",
+   "note": "The wording reverses the fragment and adds a colon, changing how the following value connects.",
+   "suggestion": "এর তথ্য পাওয়া যায়নি",
+   "catalog": "ui-labels",
+   "key": "Failed to retrieve information for",
+   "english": "Failed to retrieve information for",
+   "current": "যার তথ্য পাওয়া যায়নি:"
+  },
+  {
+   "i": 33,
+   "locale": "fr",
+   "severity": "medium",
+   "type": "wrong-meaning",
+   "note": "The translation changes a taste recommendation into an artist's new-release subscription.",
+   "suggestion": "S’abonner à la recommandation de goût « {title} » dans Release Radar",
+   "catalog": "ui-labels",
+   "key": "Subscribe {title} taste recommendation to Release Radar",
+   "english": "Subscribe {title} taste recommendation to Release Radar",
+   "current": "S’abonner aux nouvelles sorties de l’artiste avec la recommandation {title} fondée sur vos goûts musicaux"
+  },
+  {
+   "i": 6,
+   "locale": "fr",
+   "severity": "medium",
+   "type": "wrong-meaning",
+   "note": "“Remplissage” means filling; it misses the historical-data backfill operation.",
+   "suggestion": "Rattrapage de synchronisation",
+   "catalog": "ui-labels",
+   "key": "Sync Backfill",
+   "english": "Sync Backfill",
+   "current": "Synchroniser le remplissage"
+  },
+  {
+   "i": 11,
+   "locale": "hi",
+   "severity": "medium",
+   "type": "wrong-meaning",
+   "note": "“मिलन” means a meeting; it does not convey DHT peer rendezvous/discovery.",
+   "suggestion": "DHT पीयर डिस्कवरी सक्षम करें। जब आप DHT के ज़रिए कोई पीयर नहीं खोजना चाहते, तो इसे अक्षम करें।",
+   "catalog": "ui-labels",
+   "key": "Enable DHT rendezvous. Disable this when you want no DHT peer discovery.",
+   "english": "Enable DHT rendezvous. Disable this when you want no DHT peer discovery.",
+   "current": "DHT मिलन सक्षम करें। जब आप कोई DHT सहकर्मी खोज नहीं चाहते हैं तो इसे अक्षम करें।"
+  },
+  {
+   "i": 33,
+   "locale": "hi",
+   "severity": "medium",
+   "type": "wrong-meaning",
+   "note": "The translation adds an artist new-release subscription absent from the source.",
+   "suggestion": "Release Radar पर संगीत-रुचि अनुशंसा {title} की सदस्यता लें",
+   "catalog": "ui-labels",
+   "key": "Subscribe {title} taste recommendation to Release Radar",
+   "english": "Subscribe {title} taste recommendation to Release Radar",
+   "current": "संगीत-रुचि पर आधारित {title} की अनुशंसा के लिए कलाकार की नई रिलीज़ की सदस्यता लें"
+  },
+  {
+   "i": 11,
+   "locale": "id",
+   "severity": "medium",
+   "type": "wrong-meaning",
+   "note": "The ending reads as an imperative to search, changing the second navigation target.",
+   "suggestion": "Pindah ke halaman file berikutnya dalam folder ini atau hasil pencarian.",
+   "catalog": "ui-labels",
+   "key": "Move to the next page of files in this folder or search.",
+   "english": "Move to the next page of files in this folder or search.",
+   "current": "Pindah ke halaman file berikutnya dalam folder ini atau cari."
+  },
+  {
+   "i": 7,
+   "locale": "id",
+   "severity": "medium",
+   "type": "wrong-meaning",
+   "note": "“Sejawat” means peer/colleague; this label refers to rankings of peers.",
+   "suggestion": "Batas Peringkat Peer",
+   "catalog": "ui-labels",
+   "key": "Peer Rankings Limit",
+   "english": "Peer Rankings Limit",
+   "current": "Batas Peringkat Sejawat"
+  },
+  {
+   "i": 29,
+   "locale": "id",
+   "severity": "medium",
+   "type": "wrong-meaning",
+   "note": "“Menonton” means watching visually; for an artist, this means following.",
+   "suggestion": "Mengikuti {artist}.",
+   "catalog": "ui-labels",
+   "key": "Watching {artist}.",
+   "english": "Watching {artist}.",
+   "current": "Menonton {artist}."
+  },
+  {
+   "i": 22,
+   "locale": "id",
+   "severity": "medium",
+   "type": "wrong-meaning",
+   "note": "“Tautan” means links; this network term refers to incoming connections.",
+   "suggestion": "koneksi masuk",
+   "catalog": "ui-labels",
+   "key": "inbound links",
+   "english": "inbound links",
+   "current": "tautan masuk"
+  },
+  {
+   "i": 20,
+   "locale": "it",
+   "severity": "medium",
+   "type": "wrong-meaning",
+   "note": "The count is presented in parentheses instead of specifying the number of hours.",
+   "suggestion": "Ultime {count} ore",
+   "catalog": "ui-labels",
+   "key": "Last {count} hour",
+   "english": "Last {count} hour",
+   "current": "Ultima ora ({count})"
+  },
+  {
+   "i": 17,
+   "locale": "ja",
+   "severity": "medium",
+   "type": "wrong-meaning",
+   "note": "“Native” is changed to “local,” which can mean a different playlist type.",
+   "suggestion": "このブラウザーからアクティブなネイティブプレイリストを削除します。",
+   "catalog": "ui-labels",
+   "key": "Delete the active native playlist from this browser.",
+   "english": "Delete the active native playlist from this browser.",
+   "current": "このブラウザーに保存されているアクティブなローカルプレイリストを削除します。"
+  },
+  {
+   "i": 39,
+   "locale": "ja",
+   "severity": "medium",
+   "type": "wrong-meaning",
+   "note": "「必要な同期」 means a necessary sync; “wanted” refers to wanted items.",
+   "suggestion": "検索対象の同期が完了しました。作成: {created}; 重複: {duplicates}; スキップ: {skipped}。",
+   "catalog": "ui-labels",
+   "key": "Wanted sync finished. Created: {created}; duplicates: {duplicates}; skipped: {skipped}.",
+   "english": "Wanted sync finished. Created: {created}; duplicates: {duplicates}; skipped: {skipped}.",
+   "current": "必要な同期が完了しました。作成日: {created};重複: {duplicates};スキップされました: {skipped}。"
+  },
+  {
+   "i": 29,
+   "locale": "ja",
+   "severity": "medium",
+   "type": "wrong-meaning",
+   "note": "“見ています” means watching; for an artist, this means following.",
+   "suggestion": "{artist} をフォロー中です。",
+   "catalog": "ui-labels",
+   "key": "Watching {artist}.",
+   "english": "Watching {artist}.",
+   "current": "{artist} を見ています。"
+  },
+  {
+   "i": 18,
+   "locale": "kk",
+   "severity": "medium",
+   "type": "wrong-meaning",
+   "note": "Changes timing obfuscation to masking send time specifically.",
+   "suggestion": "Уақытты бүркемелеуді қосу",
+   "catalog": "ui-labels",
+   "key": "Enable Timing Obfuscation",
+   "english": "Enable Timing Obfuscation",
+   "current": "Жіберу уақытын бүркемелеуді қосу"
+  },
+  {
+   "i": 0,
+   "locale": "kk",
+   "severity": "medium",
+   "type": "wrong-meaning",
+   "note": "Adds “releases”; the English says only that the wanted sync finished.",
+   "suggestion": "Қалаулыларды синхрондау аяқталды. Жасалды: {created}; қайталанғаны: {duplicates}; өткізіліп жіберілгені: {skipped}.",
+   "catalog": "ui-labels",
+   "key": "Wanted sync finished. Created: {created}; duplicates: {duplicates}; skipped: {skipped}.",
+   "english": "Wanted sync finished. Created: {created}; duplicates: {duplicates}; skipped: {skipped}.",
+   "current": "Ізделіп жатқан релиздерді синхрондау аяқталды. Жасалды: {created}; қайталанғаны: {duplicates}; өткізіп жіберілді: {skipped}."
+  },
+  {
+   "i": 29,
+   "locale": "kk",
+   "severity": "medium",
+   "type": "wrong-meaning",
+   "note": "Adds “download”; the source only labels a swarm count.",
+   "suggestion": "{count} үйір",
+   "catalog": "ui-labels",
+   "key": "{count} swarm",
+   "english": "{count} swarm",
+   "current": "{count} көпкөзді жүктеп алу"
+  },
+  {
+   "i": 18,
+   "locale": "ko",
+   "severity": "medium",
+   "type": "wrong-meaning",
+   "note": "Adds “message”; the source refers to timing without specifying messages.",
+   "suggestion": "타이밍 난독화 활성화",
+   "catalog": "ui-labels",
+   "key": "Enable Timing Obfuscation",
+   "english": "Enable Timing Obfuscation",
+   "current": "메시지 타이밍 난독화 활성화"
+  },
+  {
+   "i": 35,
+   "locale": "ko",
+   "severity": "medium",
+   "type": "wrong-meaning",
+   "note": "“시각화 도우미” means visualization assistant, not a visualizer.",
+   "suggestion": "시각화 프로그램을 전체 화면으로 최대화",
+   "catalog": "ui-labels",
+   "key": "Maximize visualizer to fullscreen",
+   "english": "Maximize visualizer to fullscreen",
+   "current": "시각화 도우미를 전체 화면으로 최대화"
+  },
+  {
+   "i": 0,
+   "locale": "ko",
+   "severity": "medium",
+   "type": "wrong-meaning",
+   "note": "“원하는 동기화” means “desired sync,” omitting the wanted-list meaning.",
+   "suggestion": "위시리스트 동기화가 완료되었습니다. 생성됨: {created}; 중복: {duplicates}; 건너뜀: {skipped}.",
+   "catalog": "ui-labels",
+   "key": "Wanted sync finished. Created: {created}; duplicates: {duplicates}; skipped: {skipped}.",
+   "english": "Wanted sync finished. Created: {created}; duplicates: {duplicates}; skipped: {skipped}.",
+   "current": "원하는 동기화가 완료되었습니다. 생성됨: {created}; 중복: {duplicates}; 건너뛰었습니다: {skipped}."
+  },
+  {
+   "i": 35,
+   "locale": "ms",
+   "severity": "medium",
+   "type": "wrong-meaning",
+   "note": "“pemvisual” is an unnatural rendering and does not clearly mean visualizer.",
+   "suggestion": "Besarkan visualizer ke skrin penuh",
+   "catalog": "ui-labels",
+   "key": "Maximize visualizer to fullscreen",
+   "english": "Maximize visualizer to fullscreen",
+   "current": "Besarkan pemvisual ke skrin penuh"
+  },
+  {
+   "i": 18,
+   "locale": "sv",
+   "severity": "medium",
+   "type": "wrong-meaning",
+   "note": "The translation omits that this is a minimum value.",
+   "suggestion": "Minsta antal färdiga filer",
+   "catalog": "ui-labels",
+   "key": "Complete Files min",
+   "english": "Complete Files min",
+   "current": "Färdiga filer (min)"
+  },
+  {
+   "i": 33,
+   "locale": "sv",
+   "severity": "medium",
+   "type": "wrong-meaning",
+   "note": "It says the recipes reveal what needs configuring, rather than that setup work remains discoverable.",
+   "suggestion": "Inaktivera {title}. Inaktiverade recept är fortfarande synliga så att konfigurationsarbetet går att upptäcka.",
+   "catalog": "ui-labels",
+   "key": "Disable {title}. Disabled recipes remain visible so setup work is discoverable.",
+   "english": "Disable {title}. Disabled recipes remain visible so setup work is discoverable.",
+   "current": "Inaktivera {title}. Inaktiverade recept visas fortfarande så att det går att se vad som behöver konfigureras."
+  },
+  {
+   "i": 18,
+   "locale": "th",
+   "severity": "medium",
+   "type": "wrong-meaning",
+   "note": "The translation says to retain completed files, not the minimum count.",
+   "suggestion": "จำนวนไฟล์ที่เสร็จสมบูรณ์ขั้นต่ำ",
+   "catalog": "ui-labels",
+   "key": "Complete Files min",
+   "english": "Complete Files min",
+   "current": "เก็บไฟล์ที่เสร็จแล้ว (นาที)"
+  },
+  {
+   "i": 33,
+   "locale": "th",
+   "severity": "medium",
+   "type": "broken-placeholder",
+   "note": "The required {title} placeholder is missing.",
+   "suggestion": "ปิดใช้ {title} ขั้นตอนอัตโนมัติที่ปิดไว้จะยังแสดงอยู่เพื่อให้ค้นพบงานที่ต้องตั้งค่าได้",
+   "catalog": "ui-labels",
+   "key": "Disable {title}. Disabled recipes remain visible so setup work is discoverable.",
+   "english": "Disable {title}. Disabled recipes remain visible so setup work is discoverable.",
+   "current": "ปิดใช้ {title} ขั้นตอนอัตโนมัติที่ปิดไว้จะยังแสดงอยู่เพื่อให้เห็นว่ายังต้องตั้งค่าอะไรบ้าง"
+  },
+  {
+   "i": 18,
+   "locale": "tr",
+   "severity": "medium",
+   "type": "wrong-meaning",
+   "note": "The translation omits that this is a minimum value.",
+   "suggestion": "Tamamlanan dosyalar için minimum",
+   "catalog": "ui-labels",
+   "key": "Complete Files min",
+   "english": "Complete Files min",
+   "current": "Tamamlanan dosyalar (dk)"
+  },
+  {
+   "i": 22,
+   "locale": "uk",
+   "severity": "medium",
+   "type": "wrong-meaning",
+   "note": "“Soulseek Scene” is a named community; rendering it as a generic community loses the name.",
+   "suggestion": "Доступно у спільноті Soulseek Scene",
+   "catalog": "ui-labels",
+   "key": "Available from Soulseek Scene",
+   "english": "Available from Soulseek Scene",
+   "current": "Доступно у спільноті Soulseek"
+  },
+  {
+   "i": 9,
+   "locale": "uk",
+   "severity": "medium",
+   "type": "wrong-meaning",
+   "note": "Translates “Pod” as a group, which can mean an unrelated user group.",
+   "suggestion": "Скасувати реєстрацію Pod",
+   "catalog": "ui-labels",
+   "key": "Unregister Pod",
+   "english": "Unregister Pod",
+   "current": "Скасувати реєстрацію групи"
+  },
+  {
+   "i": 35,
+   "locale": "vi",
+   "severity": "medium",
+   "type": "wrong-meaning",
+   "note": "“Đồng nghiệp” means coworkers; it is incorrect for network peers.",
+   "suggestion": "Không tìm thấy nút ngang hàng nào ở gần",
+   "catalog": "ui-labels",
+   "key": "No nearby peers found",
+   "english": "No nearby peers found",
+   "current": "Không tìm thấy đồng nghiệp lân cận nào"
+  },
+  {
+   "i": 29,
+   "locale": "vi",
+   "severity": "medium",
+   "type": "wrong-meaning",
+   "note": "“Target peers” means selecting peers as targets, not routing or addressing peers.",
+   "suggestion": "Định tuyến tin nhắn, chọn các nút ngang hàng mục tiêu và xem xét trạng thái chống trùng lặp.",
+   "catalog": "ui-labels",
+   "key": "Route messages, target peers, and review deduplication state.",
+   "english": "Route messages, target peers, and review deduplication state.",
+   "current": "Định tuyến tin nhắn, mục tiêu ngang hàng và xem xét trạng thái chống trùng lặp."
+  },
+  {
+   "i": 9,
+   "locale": "vi",
+   "severity": "medium",
+   "type": "wrong-meaning",
+   "note": "Translates “Pod” as a group, which can mean an unrelated user group.",
+   "suggestion": "Hủy đăng ký Pod",
+   "catalog": "ui-labels",
+   "key": "Unregister Pod",
+   "english": "Unregister Pod",
+   "current": "Hủy đăng ký nhóm"
+  },
+  {
+   "i": 35,
+   "locale": "zh-Hans",
+   "severity": "medium",
+   "type": "wrong-meaning",
+   "note": "“同行” means fellow practitioners or companions, not network peers.",
+   "suggestion": "未找到附近的对等节点",
+   "catalog": "ui-labels",
+   "key": "No nearby peers found",
+   "english": "No nearby peers found",
+   "current": "未找到附近的同行"
+  },
+  {
+   "i": 8,
+   "locale": "zh-Hans",
+   "severity": "medium",
+   "type": "wrong-meaning",
+   "note": "Says the related seeds were loaded as {item}, changing the meaning of the item relationship.",
+   "suggestion": "已为 {item} 加载相关的推荐种子。",
+   "catalog": "ui-labels",
+   "key": "Related recommendation seeds loaded for {item}.",
+   "english": "Related recommendation seeds loaded for {item}.",
+   "current": "相关推荐种子加载为{item}。"
+  },
+  {
+   "i": 4,
+   "locale": "zh-Hant",
+   "severity": "medium",
+   "type": "wrong-language",
+   "note": "「調度程序」is Mainland Chinese wording; this is a Traditional Chinese locale.",
+   "suggestion": "回填排程器",
+   "catalog": "ui-labels",
+   "key": "Backfill Scheduler",
+   "english": "Backfill Scheduler",
+   "current": "回填調度程序"
+  },
+  {
+   "i": 18,
+   "locale": "zh-Hant",
+   "severity": "medium",
+   "type": "wrong-meaning",
+   "note": "「本機」means local; “native” here means Soulseek’s built-in recommendations.",
+   "suggestion": "包含 Soulseek 原生推薦",
+   "catalog": "ui-labels",
+   "key": "Include Soulseek native recommendations",
+   "english": "Include Soulseek native recommendations",
+   "current": "包括 Soulseek 本機建議"
+  },
+  {
+   "i": 14,
+   "locale": "zh-Hant",
+   "severity": "medium",
+   "type": "wrong-meaning",
+   "note": "「類似軌跡標識」misreads track-like identities as path identifiers.",
+   "suggestion": "將具有類似曲目身分的附近圖節點搜尋加入佇列，讓此鄰域直接轉化為取得工作。",
+   "catalog": "ui-labels",
+   "key": "Queue searches for nearby graph nodes with track-like identities so this neighborhood turns directly into acquisition work.",
+   "english": "Queue searches for nearby graph nodes with track-like identities so this neighborhood turns directly into acquisition work.",
+   "current": "隊列搜尋具有類似軌跡標識的附近圖節點，因此該鄰域直接轉變為採集工作。"
+  },
+  {
+   "i": 9,
+   "locale": "zh-Hant",
+   "severity": "medium",
+   "type": "wrong-language",
+   "note": "「對象」is Simplified Chinese; Traditional Chinese uses「物件」here.",
+   "suggestion": "activity 必須是物件。",
+   "catalog": "ui-labels",
+   "key": "activity must be an object",
+   "english": "activity must be an object",
+   "current": "activity 必須是對象。"
+  },
+  {
+   "i": 6,
+   "locale": "zh-Hant",
+   "severity": "medium",
+   "type": "wrong-language",
+   "note": "Uses Simplified Chinese characters and wording instead of Traditional Chinese.",
+   "suggestion": "不支援巢狀批次操作。",
+   "catalog": "ui-labels",
+   "key": "nested batch operations are not supported",
+   "english": "nested batch operations are not supported",
+   "current": "不支持嵌套批處理操作。"
+  }
+ ],
+ "scripted": {
+  "placeholder": [
+   {
+    "catalog": "ui-labels",
+    "key": "% of Response",
+    "english": "% of Response",
+    "locales": [
+     "az"
+    ]
+   },
+   {
+    "catalog": "ui-labels",
+    "key": "Automatically find and replace stuck downloads with alternative sources. Replacements must be within {autoReplaceThreshold}% file size.",
+    "english": "Automatically find and replace stuck downloads with alternative sources. Replacements must be within {autoReplaceThreshold}% file size.",
+    "locales": [
+     "az"
+    ]
+   }
+  ],
+  "missing": [
+   {
+    "catalog": "ui-labels",
+    "key": "Added {count} missing tracks to Wishlist",
+    "english": "Added {count} missing tracks to Wishlist",
+    "locales": [
+     "ar"
+    ]
+   },
+   {
+    "catalog": "ui-labels",
+    "key": "Cleared {count} searches",
+    "english": "Cleared {count} searches",
+    "locales": [
+     "ar"
+    ]
+   },
+   {
+    "catalog": "ui-labels",
+    "key": "Copied {format} export for {count} plays.",
+    "english": "Copied {format} export for {count} plays.",
+    "locales": [
+     "ar"
+    ]
+   },
+   {
+    "catalog": "ui-labels",
+    "key": "Failed to {action} {count} transfers. First error: {label}: {message}",
+    "english": "Failed to {action} {count} transfers. First error: {label}: {message}",
+    "locales": [
+     "ar"
+    ]
+   },
+   {
+    "catalog": "ui-labels",
+    "key": "Last {count} hours",
+    "english": "Last {count} hours",
+    "locales": [
+     "ar"
+    ]
+   },
+   {
+    "catalog": "ui-labels",
+    "key": "Lidarr import retry queued: {count} files",
+    "english": "Lidarr import retry queued: {count} files",
+    "locales": [
+     "ar"
+    ]
+   },
+   {
+    "catalog": "ui-labels",
+    "key": "Prepared {format} export for {count} plays; clipboard is unavailable.",
+    "english": "Prepared {format} export for {count} plays; clipboard is unavailable.",
+    "locales": [
+     "ar"
+    ]
+   },
+   {
+    "catalog": "ui-labels",
+    "key": "Queued {count} files for download",
+    "english": "Queued {count} files for download",
+    "locales": [
+     "ar"
+    ]
+   },
+   {
+    "catalog": "ui-labels",
+    "key": "fingerprint matches",
+    "english": "fingerprint matches",
+    "locales": [
+     "ar"
+    ]
+   },
+   {
+    "catalog": "ui-labels",
+    "key": "swarms",
+    "english": "swarms",
+    "locales": [
+     "ar"
+    ]
+   },
+   {
+    "catalog": "ui-labels",
+    "key": "{count} Selected Issues",
+    "english": "{count} Selected Issues",
+    "locales": [
+     "ar"
+    ]
+   },
+   {
+    "catalog": "ui-labels",
+    "key": "{count} files",
+    "english": "{count} files",
+    "locales": [
+     "ar"
+    ]
+   },
+   {
+    "catalog": "ui-labels",
+    "key": "{count} items",
+    "english": "{count} items",
+    "locales": [
+     "ar"
+    ]
+   },
+   {
+    "catalog": "ui-labels",
+    "key": "{count} swarms",
+    "english": "{count} swarms",
+    "locales": [
+     "ar"
+    ]
+   },
+   {
+    "catalog": "ui-labels",
+    "key": "· {count} verified matches",
+    "english": "· {count} verified matches",
+    "locales": [
+     "ar"
+    ]
+   }
+  ],
+  "untranslated": [
+   {
+    "catalog": "ui-labels",
+    "key": "alice, bob, carol",
+    "english": "alice, bob, carol",
+    "locales": [
+     "az",
+     "cs",
+     "da",
+     "hu",
+     "id",
+     "it",
+     "ms",
+     "nb",
+     "nl",
+     "pl",
+     "pt-PT",
+     "sv",
+     "tr",
+     "uk",
+     "uz"
+    ]
+   },
+   {
+    "catalog": "ui-labels",
+    "key": "flac mp3 wav",
+    "english": "flac mp3 wav",
+    "locales": [
+     "ar",
+     "az",
+     "bg",
+     "bn",
+     "cs",
+     "da",
+     "de",
+     "es",
+     "fa",
+     "fr",
+     "he",
+     "hi",
+     "hu",
+     "id",
+     "it",
+     "ja",
+     "kk",
+     "ko",
+     "ms",
+     "nb",
+     "nl",
+     "pl",
+     "pt-BR",
+     "pt-PT",
+     "ru",
+     "sv",
+     "th",
+     "tr",
+     "uk",
+     "uz",
+     "vi",
+     "zh-Hans",
+     "zh-Hant"
+    ]
+   },
+   {
+    "catalog": "ui-labels",
+    "key": "flac wav",
+    "english": "flac wav",
+    "locales": [
+     "ar",
+     "bg",
+     "bn",
+     "fa",
+     "he",
+     "hi",
+     "ja",
+     "kk",
+     "ko",
+     "ru",
+     "th",
+     "uk",
+     "zh-Hans",
+     "zh-Hant"
+    ]
+   },
+   {
+    "catalog": "ui-labels",
+    "key": "mp3, flac, etc.",
+    "english": "mp3, flac, etc.",
+    "locales": [
+     "es",
+     "fr",
+     "pt-BR"
+    ]
+   }
+  ]
+ }
+}
