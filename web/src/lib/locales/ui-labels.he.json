@@ -2476,7 +2476,7 @@
   "Pod Channels": "ערוצי קבוצת האזנה",
   "Pod Content Linking": "שיוך תוכן לקבוצת האזנה",
   "Pod Discovery": "גילוי קבוצות האזנה",
-  "Pod ID": "מזהה קבוצה",
+  "Pod ID": "מזהה Pod",
   "Pod ID and Content ID are required": "יש לציין מזהה קבוצה ומזהה תוכן",
   "Pod ID for backfill sync": "מזהה קבוצה לסנכרון היסטוריה",
   "Pod ID for channel management": "מזהה קבוצה לניהול ערוצים",
