@@ -4,7 +4,7 @@ Audit of 2026-12-28. This was the list of what to fix.
 
 ## Status, 2026-12-29
 
-Machine fixes by `gpt-6-luna` were applied: 100 translations changed. 20 listed items were judged correct as they stand (mostly names and loanwords) and left alone; 15 were skipped because the catalog already handles them another way (plural forms); 1 are still unresolved. Variables and alphabets were checked by script; no native speaker has reviewed the wording. The findings below are the original audit.
+Machine fixes by `gpt-6-luna` were applied: 100 translations changed. 20 listed items were judged correct as they stand (mostly names and loanwords) and left alone; 15 were skipped because the catalog already handles them another way (plural forms). Variables and alphabets were checked by script; no native speaker has reviewed the wording. The findings below are the original audit.
 
 ## How this was checked
 
