@@ -59,34 +59,92 @@ jobs:
           npm --prefix web run build
           test -s web/build/index.html
           rm -rf web/node_modules
-      - name: Build and check the archive on FreeBSD amd64
-        uses: vmactions/freebsd-vm@6039daf7922cbb2e6f15e364505b13e777a06c45 # v1
-        with:
-          release: "15.2"
-          arch: x86_64
-          sync: rsync
-          copyback: true
-          prepare: |
-            set -eu
-            pkg install -y rust pkgconf cmake git ca_root_nss bash python3
-          run: |
-            set -eu
-            test "$(uname -s)" = FreeBSD
-            test "$(uname -m)" = amd64
-            export CARGO_TARGET_DIR=/tmp/target
-            mkdir -p /tmp/bundle
-            # The release script owns both the archive layout and the version stamp.
-            unset CARGO_TARGET_DIR
-            version=$(cat .freebsd-version)
-            export SOURCE_DATE_EPOCH=$(git log -1 --format=%ct)
-            bash scripts/build-release-archive.sh --skip-web-build --version "$version" --target x86_64-unknown-freebsd
-            tar -xzf "target/dist/slskr-$version-x86_64-unknown-freebsd.tar.gz" -C /tmp/bundle --strip-components 1
-            test -s /tmp/bundle/web/build/index.html
-            /tmp/bundle/slskr --help
-            rm -rf target
-            mkdir -p freebsd-out
-            tar -czf freebsd-out/package.tar.gz -C /tmp/bundle .
-            tar -tzf freebsd-out/package.tar.gz >/dev/null
+      - name: Boot the official FreeBSD cloud image
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends qemu-system-x86 qemu-utils genisoimage seabios acl
+          sudo setfacl -m "u:$USER:rw" /dev/kvm
+          mkdir -m 700 "$RUNNER_TEMP/freebsd"
+          cd "$RUNNER_TEMP/freebsd"
+          base=https://download.freebsd.org/releases/VM-IMAGES/15.2-RELEASE/amd64/Latest
+          disk=FreeBSD-15.2-RELEASE-amd64-BASIC-CLOUDINIT-ufs.qcow2
+          curl --retry 4 -fsSLO "$base/$disk.xz"
+          curl --retry 4 -fsSLO "$base/CHECKSUM.SHA256"
+          awk -v f="($disk.xz)" '$2 == f {print $4}' CHECKSUM.SHA256 > digest
+          printf '%s  %s\n' "$(cat digest)" "$disk.xz" | sha256sum --check --strict
+          xz -d "$disk.xz"
+          qemu-img resize -f qcow2 "$disk" 36G
+          ssh-keygen -q -t ed25519 -N '' -f key
+          printf 'instance-id: freebsd-%s\nlocal-hostname: freebsd-ci\n' "$GITHUB_RUN_ID" > meta-data
+          cat > user-data <<EOF
+          #!/bin/sh
+          set -eu
+          install -d -m 700 /root/.ssh
+          echo "$(cat key.pub)" > /root/.ssh/authorized_keys
+          chmod 600 /root/.ssh/authorized_keys
+          echo 'PermitRootLogin prohibit-password' >> /etc/ssh/sshd_config
+          service sshd restart
+          EOF
+          genisoimage -quiet -output seed.iso -volid cidata -joliet -rock user-data meta-data
+          qemu-system-x86_64 -enable-kvm -cpu host -smp 3 -m 8G \
+            -display none -daemonize -pidfile vm.pid -serial file:console.log \
+            -drive "file=$disk,if=virtio,format=qcow2" -cdrom seed.iso \
+            -netdev user,id=net0,hostfwd=tcp:127.0.0.1:2222-:22 -device virtio-net-pci,netdev=net0
+          cat > ssh-config <<EOF
+          Host bsd
+            HostName 127.0.0.1
+            Port 2222
+            User root
+            IdentityFile $PWD/key
+            BatchMode yes
+            ConnectTimeout 5
+            StrictHostKeyChecking accept-new
+            UserKnownHostsFile $PWD/known_hosts
+            ServerAliveInterval 30
+          EOF
+          for attempt in {1..100}; do
+            if ssh -F ssh-config bsd 'uname -sr' 2>/dev/null; then exit 0; fi
+            sleep 5
+          done
+          tail -n 60 console.log
+          exit 1
+      - name: Package in FreeBSD
+        shell: bash
+        run: |
+          set -euo pipefail
+          config="$RUNNER_TEMP/freebsd/ssh-config"
+          trap 'kill "$(cat "$RUNNER_TEMP/freebsd/vm.pid")" || true' EXIT
+          git log -1 --format=%ct > .freebsd-epoch
+          tar --exclude=.git -czf - . | ssh -F "$config" bsd 'mkdir /src && cd /src && tar -xzf -'
+          ssh -F "$config" bsd 'sh -se' <<'BUILD'
+          set -eu
+          cd /src
+          export ASSUME_ALWAYS_YES=yes
+          pkg bootstrap -fy
+          set -eu
+          pkg install -y rust pkgconf cmake git ca_root_nss bash python3
+          set -eu
+          test "$(uname -s)" = FreeBSD
+          test "$(uname -m)" = amd64
+          export CARGO_TARGET_DIR=/tmp/target
+          mkdir -p /tmp/bundle
+          # The release script owns both the archive layout and the version stamp.
+          unset CARGO_TARGET_DIR
+          version=$(cat .freebsd-version)
+          export SOURCE_DATE_EPOCH=$(cat .freebsd-epoch)
+          bash scripts/build-release-archive.sh --skip-web-build --version "$version" --target x86_64-unknown-freebsd
+          tar -xzf "target/dist/slskr-$version-x86_64-unknown-freebsd.tar.gz" -C /tmp/bundle --strip-components 1
+          test -s /tmp/bundle/web/build/index.html
+          /tmp/bundle/slskr --help
+          rm -rf target
+          mkdir -p freebsd-out
+          tar -czf freebsd-out/package.tar.gz -C /tmp/bundle .
+          tar -tzf freebsd-out/package.tar.gz >/dev/null
+          BUILD
+          mkdir -p freebsd-out
+          scp -F "$config" bsd:/src/freebsd-out/package.tar.gz freebsd-out/
       - name: Verify and checksum the FreeBSD archive
         shell: bash
         run: |
