@@ -292,9 +292,15 @@ if ! rg -n -F -- 'cancel-in-progress: false' .github/workflows/ci.yml >/dev/null
   printf 'workflow release policy check failed: validation runs must not cancel earlier attempts\n' >&2
   status=1
 fi
-ci_group_policy='group: ci-${{ github.workflow }}-${{ github.run_id }}-${{ github.run_attempt }}'
+for workflow in ci release; do
+  if ! rg -q '^  queue: max$' ".github/workflows/$workflow.yml"; then
+    printf 'workflow release policy check failed: preserve queued %s requests\n' "$workflow" >&2
+    status=1
+  fi
+done
+ci_group_policy='group: ci-${{ github.ref }}-${{ inputs.action_tag }}-${{ inputs.runner_pool_tag }}'
 if ! rg -n -F -- "$ci_group_policy" .github/workflows/ci.yml >/dev/null; then
-  printf 'workflow release policy check failed: every CI run attempt must keep its own concurrency group\n' >&2
+  printf 'workflow release policy check failed: CI must serialize retries per ref, action and runner pool\n' >&2
   status=1
 fi
 
@@ -351,7 +357,8 @@ for expected in \
   'Require Main CI' \
   'uses: ./.github/workflows/freebsd.yml' \
   'freebsd_tag: ${{ github.ref_name }}' \
-  'for _ in {1..240}' \
+  'Verify completed CI on release commit' \
+  'if [[ "$status" == "completed" && "$conclusion" == "success" ]]; then' \
   '--workflow ci.yml' \
   'action:test:pool:hosted:tag:' \
   '--commit "$RELEASE_SHA"' \

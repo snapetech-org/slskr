@@ -26,10 +26,11 @@ on:
         default: hosted
         type: choice
         options: [hosted]
-# Keep every validation attempt isolated so retries are never canceled or conflated.
+# Serialize manual checks for the same target and retain pending requests.
 concurrency:
   group: ci-${{ github.ref }}-${{ inputs.action_tag }}-${{ inputs.runner_pool_tag }}
   cancel-in-progress: false
+  queue: max
 
 permissions:
   contents: read

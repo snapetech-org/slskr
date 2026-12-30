@@ -1,3 +1,11 @@
 self-hosted-runner:
   labels:
     - gvisor-sandbox
+# v1.7.12 predates queue. The release policy test checks the exact setting.
+paths:
+  .github/workflows/ci.yml:
+    ignore:
+      - '^unexpected key "queue" for "concurrency" section\.'
+  .github/workflows/release.yml:
+    ignore:
+      - '^unexpected key "queue" for "concurrency" section\.'
