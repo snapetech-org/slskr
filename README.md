@@ -7,6 +7,25 @@
   <a href="https://discord.gg/5PyXBfvS6T">Community</a>
 </p>
 
+<p align="center">
+  <a href="https://github.com/snapetech-org/slskr/actions/workflows/release.yml"><img src="https://github.com/snapetech-org/slskr/actions/workflows/release.yml/badge.svg" alt="Release build status"></a>
+  <a href="https://github.com/snapetech-org/slskr/releases/latest"><img src="https://img.shields.io/github/v/release/snapetech-org/slskr?sort=date&amp;label=version&amp;color=007ec6" alt="Latest release"></a>
+  <a href="packaging/docker/"><img src="https://img.shields.io/badge/docker-slskr-007ec6?logo=docker&amp;logoColor=white" alt="docker slskr"></a>
+  <a href="packaging/aur/"><img src="https://img.shields.io/badge/AUR-slskr--bin-007ec6?logo=archlinux&amp;logoColor=white" alt="AUR slskr-bin"></a>
+  <br>
+  <a href="https://github.com/snapetech-org/slskr/actions/workflows/release-publish.yml"><img src="https://img.shields.io/badge/copr-slskdn%2Fslskr-007ec6?logo=fedora&amp;logoColor=white" alt="copr slskdn/slskr"></a>
+  <a href="https://github.com/snapetech-org/slskr/actions/workflows/release-publish.yml"><img src="https://img.shields.io/badge/ppa-builds-D35428?logo=ubuntu&amp;logoColor=white" alt="ppa builds"></a>
+  <a href="packaging/homebrew/"><img src="https://img.shields.io/badge/homebrew-formula-007ec6?logo=homebrew&amp;logoColor=white" alt="homebrew formula"></a>
+  <a href="flake.nix"><img src="https://img.shields.io/badge/nix-flake-5267a3?logo=nixos&amp;logoColor=white" alt="nix flake"></a>
+  <a href="packaging/snap/"><img src="https://img.shields.io/badge/snap-recipe-279783?logo=snapcraft&amp;logoColor=white" alt="snap recipe"></a>
+  <br>
+  <a href="packaging/chocolatey/"><img src="https://img.shields.io/badge/choco-package-3585a5?logo=chocolatey&amp;logoColor=white" alt="choco package"></a>
+  <a href="packaging/winget/"><img src="https://img.shields.io/badge/winget-manifest-089bb6" alt="winget manifest"></a>
+  <a href="packaging/flatpak/"><img src="https://img.shields.io/badge/flatpak-manifest-286EBF?logo=flatpak&amp;logoColor=white" alt="flatpak manifest"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-de5a32" alt="license AGPL-3.0"></a>
+  <a href="https://discord.gg/5PyXBfvS6T"><img src="https://img.shields.io/badge/Discord-Join%20Chat-5865F2?logo=discord&amp;logoColor=white" alt="Discord Join Chat"></a>
+</p>
+
 slskR is a self-hosted Soulseek client written in Rust. It ships a daemon, a
 REST API, and a bundled web UI together. It is an independent implementation
 with its own configuration and release contracts, not a fork or wrapper.
