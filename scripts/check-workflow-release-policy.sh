@@ -349,6 +349,8 @@ for expected in \
   'tag_pattern=' \
   'v<semver>' \
   'Require Main CI' \
+  'uses: ./.github/workflows/freebsd.yml' \
+  'freebsd_tag: ${{ github.ref_name }}' \
   'for _ in {1..240}' \
   '--workflow ci.yml' \
   'action:test:pool:hosted:tag:' \
@@ -383,7 +385,9 @@ if ! rg -n -F 'v<semver>' docs/release.md >/dev/null; then
 fi
 
 for expected in \
-  'ref: ${{ inputs.tag }}' \
+  "inputs.release_workflow_call && github.ref == format('refs/tags/{0}', inputs.tag)" \
+  "github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && !inputs.release_workflow_call" \
+  'ref: ${{ inputs.release_workflow_call && inputs.tag || github.sha }}' \
   'SHA256SUMS.txt' \
   'Get-FileHash' \
   'https://github.com/$env:GITHUB_REPOSITORY/releases/download/' \
