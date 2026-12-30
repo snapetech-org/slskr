@@ -98,6 +98,13 @@ Also included:
 - 34 interface languages with English fallback and locale-aware date, number,
   and byte formatting.
 
+<table>
+<tr>
+<td width="50%" align="center" valign="top"><a href="docs/readme/playlist-intake.png"><img src="docs/readme/playlist-intake.png" alt="slskR playlist intake with file import and pasted text controls" width="100%" /></a><br /><sub>Playlist intake</sub></td>
+<td width="50%" align="center" valign="top"><a href="docs/readme/songid.png"><img src="docs/readme/songid.png" alt="Track identification controls for an audio file, a link or a search phrase" width="100%" /></a><br /><sub>SongID</sub></td>
+</tr>
+</table>
+
 ## Get started
 
 - [Install and configure slskR](./docs/getting-started.md)
