@@ -111,6 +111,7 @@ jobs:
         inputs.action_tag == 'release' && inputs.runner_pool_tag == 'hosted'
       )
     name: Prepare Dynamic Release Metadata
+    timeout-minutes: 120
     runs-on: ubuntu-24.04
     outputs:
       tag: ${{ steps.version.outputs.tag }}
@@ -235,6 +236,7 @@ jobs:
         inputs.action_tag == 'release' && inputs.runner_pool_tag == 'hosted' && (inputs.publish_only != 'winget')
       )
     needs: metadata
+    timeout-minutes: 120
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -304,6 +306,7 @@ jobs:
         inputs.action_tag == 'release' && inputs.runner_pool_tag == 'hosted' && (inputs.publish_only != 'winget')
       )
     needs: metadata
+    timeout-minutes: 120
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -511,6 +514,7 @@ jobs:
         inputs.action_tag == 'release' && inputs.runner_pool_tag == 'hosted' && (inputs.publish_only != 'winget')
       )
     needs: metadata
+    timeout-minutes: 120
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -714,6 +718,7 @@ jobs:
         inputs.action_tag == 'release' && inputs.runner_pool_tag == 'hosted' && (inputs.publish_only != 'winget')
       )
     needs: metadata
+    timeout-minutes: 120
     runs-on: ubuntu-24.04
     env:
       SLSKR_TRIVY_IMAGE: aquasec/trivy:0.77.0
@@ -856,6 +861,7 @@ jobs:
         inputs.action_tag == 'release' && inputs.runner_pool_tag == 'hosted' && (inputs.publish_only != 'winget')
       )
     needs: metadata
+    timeout-minutes: 120
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -906,6 +912,7 @@ jobs:
       )
     name: Submit Winget PR
     needs: metadata
+    timeout-minutes: 120
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1

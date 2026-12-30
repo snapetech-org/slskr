@@ -59,6 +59,7 @@ jobs:
       (
         true
       )
+    timeout-minutes: 120
     runs-on: ubuntu-24.04
     outputs:
       version: ${{ steps.version.outputs.version }}
@@ -90,6 +91,7 @@ jobs:
       (
         true
       )
+    timeout-minutes: 120
     runs-on: ubuntu-24.04
     steps:
       - name: Wait for CI on release commit
@@ -164,6 +166,7 @@ jobs:
       (
         true
       )
+    timeout-minutes: 120
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout@v6
@@ -250,9 +253,11 @@ jobs:
       (
         true
       )
+    timeout-minutes: 120
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
+      max-parallel: 2
       matrix:
         include:
           - name: linux-x64
@@ -406,6 +411,7 @@ jobs:
         (startsWith(github.ref, 'refs/tags/v') || startsWith(github.ref, 'refs/tags/release-v'))
       )
     needs: [version, gate, build]
+    timeout-minutes: 120
     runs-on: ubuntu-24.04
     permissions:
       actions: read
@@ -592,6 +598,7 @@ jobs:
     name: Require Complete Release
     if: always()
     needs: [version, main-ci, gate, build, release, downstream-publish, chocolatey, public-publication, discord]
+    timeout-minutes: 120
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout@v6

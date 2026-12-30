@@ -28,7 +28,7 @@ on:
         options: [hosted]
 # Keep every validation attempt isolated so retries are never canceled or conflated.
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.run_id }}-${{ github.run_attempt }}
+  group: ci-${{ github.ref }}-${{ inputs.action_tag }}-${{ inputs.runner_pool_tag }}
   cancel-in-progress: false
 
 permissions:
@@ -394,6 +394,7 @@ jobs:
       CARGO_NET_GIT_FETCH_WITH_CLI: true
     strategy:
       fail-fast: false
+      max-parallel: 2
       matrix:
         include:
           - name: linux-x64
