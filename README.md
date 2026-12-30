@@ -13,6 +13,14 @@ with its own configuration and release contracts, not a fork or wrapper.
 
 For local MCP access, see the [SnapeTech MCP integration guide](./docs/integrations/snapetech-mcp.md).
 
+[Installation](docs/install.md) · [First run](docs/getting-started.md) · [Configuration](docs/configuration.md) · [Access controls](docs/features/security-and-access.md) · [Feature guides](#features)
+
+**First session** — Start the daemon on the local machine, sign in to the bundled UI and set a writable download directory. Search for an item you can share, select one result and follow it into Transfers. Review virtual share paths before enabling uploads.
+
+![Search results in the slskR web interface](docs/screenshots/webui-searches.png)
+
+[Download queue](docs/screenshots/webui-downloads.png) · [Rooms](docs/screenshots/webui-rooms.png)
+
 ## Contents
 
 - [Why slskR](#why-slskr)
@@ -36,56 +44,8 @@ For local MCP access, see the [SnapeTech MCP integration guide](./docs/integrati
   webhooks, and TypeScript, Python, and Go clients.
 - **Safe defaults.** Loopback-only HTTP, authentication on by default, CSRF
   checks, virtual share paths, and scoped API tokens.
-- **Runs anywhere.** Linux, macOS, Windows, Docker, Kubernetes, Unraid,
+- **Deployment targets.** Linux, macOS, Windows, Docker, Kubernetes, Unraid,
   TrueNAS, Synology, and the major package managers.
-
-## Features
-
-Each area has a focused guide with workflows, API examples, limits, and the
-configuration that applies.
-
-| Feature area | What you get | Guide |
-| --- | --- | --- |
-| Search and discovery | Global, user, room, and wishlist searches; result filters; discovery helpers. | [Search guide](./docs/features/search-and-discovery.md) |
-| Transfers | Download/upload queue, resume, retry, rescue, path templates, multisource swarm, previews. | [Transfers guide](./docs/features/transfers.md) |
-| Shares and browse | Bounded share index, regex filters, virtual paths, catalog, peer browse. | [Shares guide](./docs/features/shares-and-browse.md) |
-| Messaging, rooms, and users | Private messages, rooms, watched users, contacts, notes, interests, bans. | [Messaging guide](./docs/features/messaging-rooms-users.md) |
-| Web UI and media | Shipped React UI, player, previews, collections, share groups, listening parties. | [Web UI guide](./docs/features/web-ui-and-media.md) |
-| Integrations | Spotify, Lidarr, and the optional visualizer. | [Integrations guide](./docs/features/integrations.md) |
-| Mesh, DHT, and pods | DHT rendezvous, TLS/QUIC mesh, pods, channels, room bindings, Gold Star Club. | [Mesh guide](./docs/features/mesh-dht-pods.md) |
-| API and automation | Versioned routes, auth, events, webhooks, batch, metrics, typed clients. | [API guide](./docs/features/api-and-automation.md) |
-| Data and operations | SQLite persistence, database maintenance, logs, metrics, telemetry. | [Operations guide](./docs/features/data-and-operations.md) |
-| Security and access | Bind defaults, tokens, CSRF, rate limits, webhook policy, reverse proxies. | [Security guide](./docs/features/security-and-access.md) |
-| Localization | 34 UI languages, English fallback, locale-aware formatting. | [Localization guide](./docs/features/localization.md) |
-| Performance | Measured CPU and memory evidence, methods, and limits. | [Performance analysis](./docs/performance-analysis.md) |
-
-Also included:
-
-- Global, user, room, and scheduled wishlist searches with result filters,
-  duplicate folding, hidden/blocked-user handling, and metadata-assisted
-  follow-ups.
-- Auto-retry and rescue workers for failed, queued, slow, or stalled audio
-  downloads, with bounded alternate-source searches.
-- Offset/resume, type-1 obfuscated and indirect peer fallback, completed-path
-  templates, and hash-verified multisource swarms.
-- Share catalog, per-root file listing, peer browse, folder browse, and partial
-  browse state.
-- Private-message acknowledgements, room join/leave, watched-user stats,
-  contacts, notes, liked/hated interests, and username/IP bans.
-- Collections, share groups, playlist intake, player controls, local and peer
-  previews, and listening parties.
-- Spotify OAuth, Lidarr status/wanted/import, and a local visualizer hook.
-- Mainline DHT, TLS mesh transport, QUIC control/data, pods, member-only
-  channels, Soulseek-room bindings, hash metadata, and shadow-index discovery.
-- Versioned `/api/v0/*` routes, OpenAPI, bearer and `X-API-Key` auth, scoped
-  tokens, WebSocket events, webhooks, batch operations, and metrics/telemetry.
-- TypeScript, Python, Go, and Rust clients.
-- Optional SQLite persistence, database cleanup/vacuum, runtime log levels, and
-  health checks.
-- Loopback-first defaults, CSRF checks, rate limits, SSRF-resistant webhook
-  targets, and OS keyring, systemd, file, memory, or env credential stores.
-- 34 interface languages with English fallback and locale-aware date, number,
-  and byte formatting.
 
 ## Get started
 
@@ -137,6 +97,54 @@ sudo install -Dm755 slskr /usr/local/bin/slskr
 slskr serve
 ```
 
+## Features
+
+Each area has a focused guide with workflows, API examples, limits, and the
+configuration that applies.
+
+| Feature area | What you get | Guide |
+| --- | --- | --- |
+| Search and discovery | Global, user, room, and wishlist searches; result filters; discovery helpers. | [Search guide](./docs/features/search-and-discovery.md) |
+| Transfers | Download/upload queue, resume, retry, rescue, path templates, multisource swarm, previews. | [Transfers guide](./docs/features/transfers.md) |
+| Shares and browse | Bounded share index, regex filters, virtual paths, catalog, peer browse. | [Shares guide](./docs/features/shares-and-browse.md) |
+| Messaging, rooms, and users | Private messages, rooms, watched users, contacts, notes, interests, bans. | [Messaging guide](./docs/features/messaging-rooms-users.md) |
+| Web UI and media | Shipped React UI, player, previews, collections, share groups, listening parties. | [Web UI guide](./docs/features/web-ui-and-media.md) |
+| Integrations | Spotify, Lidarr, and the optional visualizer. | [Integrations guide](./docs/features/integrations.md) |
+| Mesh, DHT, and pods | DHT rendezvous, TLS/QUIC mesh, pods, channels, room bindings, Gold Star Club. | [Mesh guide](./docs/features/mesh-dht-pods.md) |
+| API and automation | Versioned routes, auth, events, webhooks, batch, metrics, typed clients. | [API guide](./docs/features/api-and-automation.md) |
+| Data and operations | SQLite persistence, database maintenance, logs, metrics, telemetry. | [Operations guide](./docs/features/data-and-operations.md) |
+| Security and access | Bind defaults, tokens, CSRF, rate limits, webhook policy, reverse proxies. | [Security guide](./docs/features/security-and-access.md) |
+| Localization | 34 UI languages, English fallback, locale-aware formatting. | [Localization guide](./docs/features/localization.md) |
+| Performance | Measured CPU and memory evidence, methods, and limits. | [Performance analysis](./docs/performance-analysis.md) |
+
+Also included:
+
+- Global, user, room, and scheduled wishlist searches with result filters,
+  duplicate folding, hidden/blocked-user handling, and metadata-assisted
+  follow-ups.
+- Auto-retry and rescue workers for failed, queued, slow, or stalled audio
+  downloads, with bounded alternate-source searches.
+- Offset/resume, type-1 obfuscated and indirect peer fallback, completed-path
+  templates, and hash-verified multisource swarms.
+- Share catalog, per-root file listing, peer browse, folder browse, and partial
+  browse state.
+- Private-message acknowledgements, room join/leave, watched-user stats,
+  contacts, notes, liked/hated interests, and username/IP bans.
+- Collections, share groups, playlist intake, player controls, local and peer
+  previews, and listening parties.
+- Spotify OAuth, Lidarr status/wanted/import, and a local visualizer hook.
+- Mainline DHT, TLS mesh transport, QUIC control/data, pods, member-only
+  channels, Soulseek-room bindings, hash metadata, and shadow-index discovery.
+- Versioned `/api/v0/*` routes, OpenAPI, bearer and `X-API-Key` auth, scoped
+  tokens, WebSocket events, webhooks, batch operations, and metrics/telemetry.
+- TypeScript, Python, Go, and Rust clients.
+- Optional SQLite persistence, database cleanup/vacuum, runtime log levels, and
+  health checks.
+- Loopback-first defaults, CSRF checks, rate limits, SSRF-resistant webhook
+  targets, and OS keyring, systemd, file, memory, or env credential stores.
+- 34 interface languages with English fallback and locale-aware date, number,
+  and byte formatting.
+
 ## Feature maturity
 
 The stable baseline is the Soulseek client, Web UI, REST API, and ordinary
@@ -165,11 +173,11 @@ useful Soulseek workflows but is not a fork of any other client.
 - [Issues](https://github.com/snapetech-org/slskr/issues)
 - [Ko-fi](https://ko-fi.com/snapetech)
 
+## Local security scanning
+
+Run `./scripts/security-scan-local.sh` for local Semgrep CE and the Trivy scanners that fit this repository. The installed pre-commit hook runs Semgrep on staged source/config files only; Trivy runs on demand or in CI. See [security-scanning.md](docs/security-scanning.md). Use `./scripts/update-security-tools.sh` to refresh local scanner data and the Trivy database.
+
 ## License
 
 GNU Affero General Public License v3.0. See [LICENSE](./LICENSE) and
 [NOTICE](./NOTICE).
-
-## Local security scanning
-
-Run `./scripts/security-scan-local.sh` for local Semgrep CE and the Trivy scanners that fit this repository. The installed pre-commit hook runs Semgrep on staged source/config files only; Trivy runs on demand or in CI. See [security-scanning.md](docs/security-scanning.md). Use `./scripts/update-security-tools.sh` to refresh local scanner data and the Trivy database.
