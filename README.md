@@ -17,9 +17,14 @@ For local MCP access, see the [SnapeTech MCP integration guide](./docs/integrati
 
 **First session** — Start the daemon on the local machine, sign in to the bundled UI and set a writable download directory. Search for an item you can share, select one result and follow it into Transfers. Review virtual share paths before enabling uploads.
 
-![Search results in the slskR web interface](docs/screenshots/webui-searches.png)
+<table>
+<tr>
+<td align="center" valign="top" width="50%"><a href="docs/screenshots/webui-searches.png"><img src="docs/readme/search.webp" width="100%" alt="slskR search with example audio files grouped by user" /></a><br /><sub>Find a file</sub></td>
+<td align="center" valign="top" width="50%"><a href="docs/screenshots/webui-downloads.png"><img src="docs/readme/queue.webp" width="100%" alt="slskR transfer queue with one download in progress and one complete" /></a><br /><sub>Follow the transfer</sub></td>
+</tr>
+</table>
 
-[Download queue](docs/screenshots/webui-downloads.png) · [Rooms](docs/screenshots/webui-rooms.png)
+[Rooms](docs/screenshots/webui-rooms.png) · [Web player and collections](docs/features/web-ui-and-media.md)
 
 ## Contents
 
