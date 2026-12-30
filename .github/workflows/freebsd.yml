@@ -1,0 +1,151 @@
+name: FreeBSD amd64 release archive
+
+on:
+  workflow_call:
+    inputs:
+      freebsd_tag:
+        type: string
+        required: true
+  push:
+    branches: [main]
+    paths: ['.github/workflows/freebsd.yml']
+  workflow_dispatch:
+    inputs:
+      freebsd_tag:
+        description: Existing GitHub release tag (omit for a build-only check)
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: freebsd-amd64-${{ inputs.freebsd_tag || github.event.release.tag_name || github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == 'snapetech-org/slskr'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    outputs:
+      commit: ${{ steps.source.outputs.commit }}
+    env:
+      TAG: ${{ inputs.freebsd_tag || github.event.release.tag_name || '' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.TAG && format('refs/tags/{0}', env.TAG) || github.sha }}
+          persist-credentials: false
+      - name: Record the exact build source
+        id: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ -z "$TAG" || "$TAG" =~ ^[a-zA-Z0-9][a-zA-Z0-9._+-]*$ ]]
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          printf '%s\n' "${TAG:-snapshot}" > .freebsd-version
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22.23.4"
+          package-manager-cache: false
+      - name: Build web resources
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --global npm@12.2.2 --no-audit --no-fund
+          cargo install wasm-bindgen-cli --version 0.2.120 --locked
+          npm --prefix web ci --allow-git=root --legacy-peer-deps
+          npm --prefix web run build
+          test -s web/build/index.html
+          rm -rf web/node_modules
+      - name: Build and check the archive on FreeBSD amd64
+        uses: vmactions/freebsd-vm@6039daf7922cbb2e6f15e364505b13e777a06c45 # v1
+        with:
+          release: "15.2"
+          arch: x86_64
+          sync: rsync
+          copyback: true
+          prepare: |
+            set -eu
+            pkg install -y rust pkgconf cmake git ca_root_nss bash python3
+          run: |
+            set -eu
+            test "$(uname -s)" = FreeBSD
+            test "$(uname -m)" = amd64
+            export CARGO_TARGET_DIR=/tmp/target
+            mkdir -p /tmp/bundle
+            # The release script owns both the archive layout and the version stamp.
+            unset CARGO_TARGET_DIR
+            version=$(cat .freebsd-version)
+            export SOURCE_DATE_EPOCH=$(git log -1 --format=%ct)
+            bash scripts/build-release-archive.sh --skip-web-build --version "$version" --target x86_64-unknown-freebsd
+            tar -xzf "target/dist/slskr-$version-x86_64-unknown-freebsd.tar.gz" -C /tmp/bundle --strip-components 1
+            test -s /tmp/bundle/web/build/index.html
+            /tmp/bundle/slskr --help
+            rm -rf target
+            mkdir -p freebsd-out
+            tar -czf freebsd-out/package.tar.gz -C /tmp/bundle .
+            tar -tzf freebsd-out/package.tar.gz >/dev/null
+      - name: Verify and checksum the FreeBSD archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd freebsd-out
+          test -s package.tar.gz
+          test ! -L package.tar.gz
+          tar -tzf package.tar.gz > "$RUNNER_TEMP/freebsd-contents"
+          test -s "$RUNNER_TEMP/freebsd-contents"
+          name="slskr-${TAG:-snapshot}-freebsd-amd64.tar.gz"
+          mv package.tar.gz "$name"
+          sha256sum "$name" > "$name.sha256"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: freebsd-amd64-${{ github.run_id }}
+          path: freebsd-out/*.tar.gz*
+          if-no-files-found: error
+          compression-level: 0
+          overwrite: true
+          retention-days: 7
+
+  attach:
+    needs: build
+    if: inputs.freebsd_tag != '' || github.event.release.tag_name != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      # The writer never checks out source or runs the downloaded binaries.
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: freebsd-amd64-${{ github.run_id }}
+          path: assets
+      - name: Attach to the existing release only
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ inputs.freebsd_tag || github.event.release.tag_name }}
+          BUILT_COMMIT: ${{ needs.build.outputs.commit }}
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^[a-zA-Z0-9][a-zA-Z0-9._+-]*$ ]]
+          test "$(gh api "repos/$GH_REPO/commits/refs/tags/$TAG" --jq .sha)" = "$BUILT_COMMIT"
+          cd assets
+          name="slskr-$TAG-freebsd-amd64.tar.gz"
+          test -s "$name"
+          sha256sum "$name" | cmp - "$name.sha256"
+          gh release view "$TAG" --json assets > "$RUNNER_TEMP/release.json"
+          # On a retry, finish a partial upload using the original archive.
+          if jq -e --arg f "$name" '.assets[] | select(.name == $f)' "$RUNNER_TEMP/release.json" >/dev/null; then
+            if jq -e --arg f "$name.sha256" '.assets[] | select(.name == $f)' "$RUNNER_TEMP/release.json" >/dev/null; then
+              echo "Both release assets already exist."
+              exit 0
+            fi
+            gh release download "$TAG" -p "$name" --clobber
+            sha256sum "$name" > "$name.sha256"
+          else
+            gh release upload "$TAG" "$name"
+          fi
+          gh release upload "$TAG" "$name.sha256"

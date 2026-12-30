@@ -599,3 +599,11 @@ jobs:
         env:
           RELEASE_NEEDS_JSON: ${{ toJSON(needs) }}
         run: python3 scripts/check-release-completion.py
+
+  freebsd-archive:
+    needs: [release]
+    permissions:
+      contents: write
+    uses: ./.github/workflows/freebsd.yml
+    with:
+      freebsd_tag: ${{ github.ref_name }}
