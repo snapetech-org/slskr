@@ -1,0 +1,25 @@
+# ng-runner-policy: private-jit-only-v1
+name: slskr isolated fork checks
+on:
+  pull_request:
+    branches: [main]
+    types: [labeled]
+permissions:
+  contents: read
+concurrency:
+  group: public-fork-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+jobs:
+  validate:
+    name: Run disposable fork validation
+    if: >-
+      github.event.action == 'labeled' &&
+      github.actor == 'snapetech' &&
+      (startsWith(github.event.label.name, 'action:') || startsWith(github.event.label.name, 'pool:')) &&
+      contains(github.event.pull_request.labels.*.name, 'action:ci') &&
+      (contains(github.event.pull_request.labels.*.name, 'pool:public') || contains(github.event.pull_request.labels.*.name, 'pool:hybrid')) &&
+      github.event.pull_request.head.repo.fork == true &&
+      github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name &&
+      github.event.pull_request.base.repo.full_name == 'snapetech-org/slskr' &&
+      github.event.pull_request.base.ref == 'main'
+    uses: snapetech-org/slskr/.github/workflows/fork-safe-localization.yml@c125b3b7f72654c8c69fbedf3f6b104e84667443
