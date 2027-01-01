@@ -22,4 +22,4 @@ jobs:
       github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name &&
       github.event.pull_request.base.repo.full_name == 'snapetech-org/slskr' &&
       github.event.pull_request.base.ref == 'main'
-    uses: snapetech-org/slskr/.github/workflows/fork-safe-localization.yml@c125b3b7f72654c8c69fbedf3f6b104e84667443
+    uses: snapetech-org/slskr/.github/workflows/fork-safe-localization.yml@48f9674c5971b38d91c60fda5821a73a29f41afb

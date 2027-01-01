@@ -187,7 +187,7 @@ jobs:
           toolchain: 1.94.0
           components: clippy, rustfmt
           targets: wasm32-unknown-unknown
-      - uses: Swatinem/rust-cache@eedcf2fb1c22f010a0eb66b92f378c110977f266 # Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@40880b8e0c0c94957362ab1608d2c2b424e2f026 # Swatinem/rust-cache@v2
       - name: Prefer rustup toolchain binaries
         run: dirname "$(rustup which cargo)" >> "$GITHUB_PATH"
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # actions/setup-node@v7.2.0
@@ -294,7 +294,7 @@ jobs:
           targets: |
             ${{ matrix.target }}
             wasm32-unknown-unknown
-      - uses: Swatinem/rust-cache@eedcf2fb1c22f010a0eb66b92f378c110977f266 # Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@40880b8e0c0c94957362ab1608d2c2b424e2f026 # Swatinem/rust-cache@v2
       - name: Prefer rustup toolchain binaries
         shell: bash
         run: dirname "$(rustup which cargo)" >> "$GITHUB_PATH"
@@ -511,7 +511,7 @@ jobs:
           scripts/validate-release-notes.sh "$RELEASE_VERSION" release/RELEASE_NOTES.md
           scripts/validate-release-notes.sh "$RELEASE_VERSION" release/RELEASE_NOTES_FULL.md
           cat release/RELEASE_NOTES.md
-      - uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # softprops/action-gh-release@v3
+      - uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # softprops/action-gh-release@v3
         with:
           tag_name: ${{ github.ref_name }}
           name: slskr ${{ needs.version.outputs.version }}
